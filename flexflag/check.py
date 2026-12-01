@@ -123,12 +123,21 @@ def pocket_from_pdb(uniprot: str, pdb: str) -> tuple[list[int], str]:
     return positions, f"{ligand.name} in {name} chain {chain}"
 
 
-def check(uniprot: str, pocket: list[int] | None = None, source: str | None = None) -> Report:
-    info = _afdb(alphafold.entry_info, uniprot)
-    plddt = _afdb(alphafold.plddt, uniprot)
+def score(
+    plddt: np.ndarray,
+    pocket: list[int] | None = None,
+    source: str | None = None,
+    uniprot: str = "",
+    description: str | None = None,
+) -> Report:
+    """Apply the frozen rule to a pLDDT profile. `pocket` holds 1-based positions in it.
+
+    Shared by `flexflag check` (pLDDT from AlphaFold DB) and `flexflag batch`, which can
+    also read pLDDT from the B-factor column of a local AlphaFold model.
+    """
     rep = Report(
         uniprot=uniprot,
-        description=info["description"],
+        description=description,
         length=len(plddt),
         protein_plddt=float(plddt.mean()),
     )
@@ -145,6 +154,12 @@ def check(uniprot: str, pocket: list[int] | None = None, source: str | None = No
     z = RULE["intercept"] + RULE["coef_site_plddt"] * rep.pocket_plddt
     rep.probability = 1 / (1 + math.exp(-z))
     return rep
+
+
+def check(uniprot: str, pocket: list[int] | None = None, source: str | None = None) -> Report:
+    info = _afdb(alphafold.entry_info, uniprot)
+    plddt = _afdb(alphafold.plddt, uniprot)
+    return score(plddt, pocket, source, uniprot=uniprot, description=info["description"])
 
 
 RISK_WORDS = ["highest", "elevated", "moderate", "low", "lowest"]
