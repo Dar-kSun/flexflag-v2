@@ -20,6 +20,7 @@ Two ways, tried in this order by `mode="auto"`:
 """
 
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 from scipy import ndimage
@@ -92,9 +93,10 @@ def geometric_pocket(model_path, rank: int = 0, spacing: float = DETECT_GRID_A) 
     Residue numbers are the structure's own (for an AlphaFold DB model those are
     UniProt positions). Pure geometry: no ligand, no sequence, no training.
     """
-    residues = protein_residues(read_model(model_path)[0])
+    model = read_model(model_path)
+    residues = protein_residues(model[0]) if len(model) else []
     if not residues:
-        raise NoPocket("no amino-acid residues with a C-alpha atom")
+        raise NoPocket(f"no amino-acid residues with a C-alpha atom in {Path(model_path).name}")
     atoms = [(a.pos.x, a.pos.y, a.pos.z) for r in residues for a in r]
     xyz = np.asarray(atoms, dtype=float)
     cavity, origin = _cavity_cells(xyz, spacing)
