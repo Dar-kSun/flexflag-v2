@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flexflag pre-flight</title><style>
+:root { --ink:#15202b; --muted:#5b6b7a; --line:#dde3e9; --bg:#ffffff; --panel:#f6f8fa; }
+* { box-sizing:border-box; }
+body { margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+main { max-width:1080px; margin:0 auto; }
+h1 { font-size:21px; margin:0 0 2px; }
+h2 { font-size:15px; margin:30px 0 8px; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--muted); }
+p { margin:6px 0; }
+.sub { color:var(--muted); font-size:13px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+  padding:14px 16px; margin:16px 0; }
+.headline { font-size:16px; font-weight:600; margin:0 0 8px; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 9px; border-bottom:1px solid var(--line);
+  vertical-align:top; }
+th { font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);
+  border-bottom:1.5px solid #c6cfd8; white-space:nowrap; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px;
+  font-weight:600; white-space:nowrap; }
+.b1 { background:#7a1f12; color:#fff; } .b2 { background:#d1603d; color:#fff; }
+.b3 { background:#f0d9a8; color:#4a3b14; } .b4 { background:#d7e6d2; color:#2b4a24; }
+.b5 { background:#eef2f5; color:#44525f; } .bx { background:#eef2f5; color:#8a97a3; }
+.act { font-weight:600; } .act.go { color:#7a1f12; } .act.no { color:#2b4a24; }
+.act.na { color:var(--muted); font-weight:400; }
+.src { color:var(--muted); font-size:12px; }
+.det { color:#8a4b00; }
+ul { margin:6px 0; padding-left:20px; } li { margin:4px 0; }
+footer { margin-top:28px; color:var(--muted); font-size:12.5px; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; }
+</style></head><body><main>
+<h1>flexflag pre-flight</h1>
+<p class="sub">Runs after structure retrieval, before docking. flexflag 0.2.0 · 2026-12-01 01:21 UTC · check: pocket conformational change</p>
+<div class="panel">
+<p class="headline">120 targets · 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) · 81 to dock as a single frame</p>
+<p>Compute: 39 ensemble runs instead of 120 ensemble runs — 81 ensemble runs less (68%); estimate, not a measurement: 1 ensemble run per target (the documented default; --cost-per-ensemble / --cost-unit to change it).</p>
+<p>What that buys: on the external set&#x27;s band rates (n = 833), those 39 targets hold about 8.3 of the 11.8 targets expected to reshape by more than 2 Å (70% of them).</p>
+<p>Pockets: 120 of 120 were detected rather than supplied. A different pocket definition gives a different verdict, so check those rows.</p>
+<p>flexflag flags risk. It does not predict the other conformation, and the band cut above is a budget policy, not part of the validated rule.</p>
+</div>
+<h2>Targets, riskiest first</h2>
+<table><thead><tr>
+<th>#</th><th>Target</th><th>Check</th><th>Verdict</th>
+<th>Pocket pLDDT</th><th>Pocket</th>
+<th>Observed in this band</th><th>Recommended action</th>
+</tr></thead><tbody>
+<tr>
+<td class="num">1</td>
+<td>CcbD<div class="src">E9JES9</div><div class="src">CcbD</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 49.2, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">49.2<div class="src">60.8 whole</div></td>
+<td>12 residues, <span class="det">detected</span><div class="src">detected: PNS in 9dkr chain B</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td>Caspase-6<div class="src">P55212</div><div class="src">Caspase-6</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 70.3, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">70.3<div class="src">84.9 whole</div></td>
+<td>5 residues, <span class="det">detected</span><div class="src">detected: 2GQ in 4n7j chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td>Tyrosine-protein kinase ABL1<div class="src">P00519</div><div class="src">Tyrosine-protein kinase ABL1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 73.0, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">73.0<div class="src">63.4 whole</div></td>
+<td>40 residues, <span class="det">detected</span><div class="src">detected: largest buried cavity on the AlphaFold model, 40 residues (geometric, unvalidated)</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td>Serine/threonine-protein kinase PLK1<div class="src">P53350</div><div class="src">Serine/threonine-protein kinase PLK1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 74.8, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">74.8<div class="src">84.0 whole</div></td>
+<td>4 residues, <span class="det">detected</span><div class="src">detected: AML in 6ax4 chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">5</td>
+<td>Serine/threonine-protein kinase Nek2<div class="src">P51955</div><div class="src">Serine/threonine-protein kinase Nek2</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 84.0, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">84.0<div class="src">78.0 whole</div></td>
+<td>19 residues, <span class="det">detected</span><div class="src">detected: ADP in 2w5a chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">6</td>
+<td>ATP-dependent Clp protease ATP-binding subunit ClpC1<div class="src">P9WPC9</div><div class="src">ATP-dependent Clp protease ATP-binding subunit ClpC1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 85.3, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">85.3<div class="src">82.8 whole</div></td>
+<td>13 residues, <span class="det">detected</span><div class="src">detected: RPI in 9q5p chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">7</td>
+<td>Trehalose-6-phosphate synthase<div class="src">G4NHF4</div><div class="src">Trehalose-6-phosphate synthase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 86.5, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">86.5<div class="src">87.1 whole</div></td>
+<td>23 residues, <span class="det">detected</span><div class="src">detected: UDP in 6jbr chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">8</td>
+<td>MAP/microtubule affinity-regulating kinase 3<div class="src">P27448</div><div class="src">MAP/microtubule affinity-regulating kinase 3</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 87.7, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">87.7<div class="src">68.3 whole</div></td>
+<td>20 residues, <span class="det">detected</span><div class="src">detected: X5I in 8uoj chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">9</td>
+<td>Complement factor D<div class="src">P00746</div><div class="src">Complement factor D</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 87.9, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">87.9<div class="src">91.0 whole</div></td>
+<td>22 residues, <span class="det">detected</span><div class="src">detected: 8RT in 5nat chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">10</td>
+<td>T-cell-specific guanine nucleotide triphosphate-binding protein 2<div class="src">Q3T9E4</div><div class="src">T-cell-specific guanine nucleotide triphosphate-binding protein 2</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 88.6, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">88.6<div class="src">84.1 whole</div></td>
+<td>19 residues, <span class="det">detected</span><div class="src">detected: GTP in 7vex chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">11</td>
+<td>Serine/threonine-protein kinase/endoribonuclease IRE1<div class="src">O75460</div><div class="src">Serine/threonine-protein kinase/endoribonuclease IRE1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.1, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">89.1<div class="src">72.7 whole</div></td>
+<td>26 residues, <span class="det">detected</span><div class="src">detected: SJG in 6w39 chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">12</td>
+<td>Penicillin-binding protein 3<div class="src">Q5HNZ7</div><div class="src">Penicillin-binding protein 3</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.2, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">89.2<div class="src">88.3 whole</div></td>
+<td>21 residues, <span class="det">detected</span><div class="src">detected: 4D6 in 8c5o chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">13</td>
+<td>Frizzled-8<div class="src">Q61091</div><div class="src">Frizzled-8</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.3, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">89.3<div class="src">74.6 whole</div></td>
+<td>12 residues, <span class="det">detected</span><div class="src">detected: N6W in 6tfb chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">14</td>
+<td>5&#x27;-AMP-activated protein kinase catalytic subunit alpha-2<div class="src">P54646</div><div class="src">5&#x27;-AMP-activated protein kinase catalytic subunit alpha-2</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.8, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">89.8<div class="src">76.7 whole</div></td>
+<td>22 residues, <span class="det">detected</span><div class="src">detected: TAK in 3aqv chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">15</td>
+<td>Biotin carboxylase<div class="src">P24182</div><div class="src">Biotin carboxylase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.8, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">89.8<div class="src">95.6 whole</div></td>
+<td>16 residues, <span class="det">detected</span><div class="src">detected: L22 in 2w70 chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">16</td>
+<td>Sortase<div class="src">Q99ZN4</div><div class="src">Sortase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 90.2, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">90.2<div class="src">84.8 whole</div></td>
+<td>15 residues, <span class="det">detected</span><div class="src">detected: 5TI in 7v6k chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">17</td>
+<td>Alpha-2,3/2,6-sialyltransferase/sialidase<div class="src">Q15KI8</div><div class="src">Alpha-2,3/2,6-sialyltransferase/sialidase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 90.3, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">90.3<div class="src">92.8 whole</div></td>
+<td>17 residues, <span class="det">detected</span><div class="src">detected: FN5 in 3s44 chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">18</td>
+<td>Sortase<div class="src">A0A4U7I1I9</div><div class="src">Sortase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 90.9, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">90.9<div class="src">84.4 whole</div></td>
+<td>24 residues, <span class="det">detected</span><div class="src">detected: A1EEN in 9k3g chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">19</td>
+<td>Fatty acid-binding protein, liver<div class="src">P80226</div><div class="src">Fatty acid-binding protein, liver</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 91.5, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">91.5<div class="src">94.1 whole</div></td>
+<td>21 residues, <span class="det">detected</span><div class="src">detected: JN3 in 9etc chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">20</td>
+<td>LIM domain kinase 1<div class="src">P53667</div><div class="src">LIM domain kinase 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 91.6, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">91.6<div class="src">75.2 whole</div></td>
+<td>21 residues, <span class="det">detected</span><div class="src">detected: STU in 3s95 chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">21</td>
+<td>NAD kinase 1<div class="src">Q8Y8D7</div><div class="src">NAD kinase 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 91.7, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">91.7<div class="src">94.8 whole</div></td>
+<td>19 residues, <span class="det">detected</span><div class="src">detected: UOL in 8qgo chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">22</td>
+<td>Ycf53-like protein<div class="src">P72583</div><div class="src">Ycf53-like protein</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 91.9, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">91.9<div class="src">96.2 whole</div></td>
+<td>16 residues, <span class="det">detected</span><div class="src">detected: BLA in 7e2s chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">23</td>
+<td>GTP-dependent dephospho-CoA kinase<div class="src">Q5JIY7</div><div class="src">GTP-dependent dephospho-CoA kinase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 91.9, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">91.9<div class="src">91.5 whole</div></td>
+<td>22 residues, <span class="det">detected</span><div class="src">detected: GTP in 8jvf chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">24</td>
+<td>Acyl-CoA dehydrogenase type 2 domain protein<div class="src">C8WV06</div><div class="src">Acyl-CoA dehydrogenase type 2 domain protein</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 92.1, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">92.1<div class="src">94.5 whole</div></td>
+<td>26 residues, <span class="det">detected</span><div class="src">detected: FAD in 5z8t chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">25</td>
+<td>EstD11 S144A<div class="src">A0A8I3AZT8</div><div class="src">EstD11 S144A</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 92.1, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">92.1<div class="src">96.7 whole</div></td>
+<td>18 residues, <span class="det">detected</span><div class="src">detected: RXH in 7atd chain B</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">26</td>
+<td>Phosphoglycerate kinase 1<div class="src">P00558</div><div class="src">Phosphoglycerate kinase 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 92.2, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">92.2<div class="src">96.4 whole</div></td>
+<td>32 residues, <span class="det">detected</span><div class="src">detected: ATP in 9fdf chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">27</td>
+<td>Gamma-butyrolactone receptor protein<div class="src">Q82H41</div><div class="src">Gamma-butyrolactone receptor protein</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 92.2, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">92.2<div class="src">90.4 whole</div></td>
+<td>19 residues, <span class="det">detected</span><div class="src">detected: XVR in 6wp9 chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">28</td>
+<td>Uncharacterized protein<div class="src">A0A7Z7MWD0</div><div class="src">Uncharacterized protein</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 92.4, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">92.4<div class="src">93.0 whole</div></td>
+<td>18 residues, <span class="det">detected</span><div class="src">detected: A1IIL in 9g4c chain B</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">29</td>
+<td>Poly [ADP-ribose] polymerase 1<div class="src">P26446</div><div class="src">Poly [ADP-ribose] polymerase 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 92.4, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">92.4<div class="src">82.1 whole</div></td>
+<td>16 residues, <span class="det">detected</span><div class="src">detected: H7W in 6i8m chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">30</td>
+<td>NADP-dependent malic enzyme<div class="src">P48163</div><div class="src">NADP-dependent malic enzyme</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 92.7, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">92.7<div class="src">95.4 whole</div></td>
+<td>28 residues, <span class="det">detected</span><div class="src">detected: NAP in 9y3a chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">31</td>
+<td>Mitogen-activated protein kinase 1<div class="src">P63086</div><div class="src">Mitogen-activated protein kinase 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 92.9, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">92.9<div class="src">92.9 whole</div></td>
+<td>19 residues, <span class="det">detected</span><div class="src">detected: ANP in 4s32 chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">32</td>
+<td>Coenzyme F420:L-glutamate ligase<div class="src">O28028</div><div class="src">Coenzyme F420:L-glutamate ligase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 92.9, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">92.9<div class="src">95.9 whole</div></td>
+<td>25 residues, <span class="det">detected</span><div class="src">detected: GTP in 7uld chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">33</td>
+<td>E3 ubiquitin-protein ligase TRIM7<div class="src">Q9C029</div><div class="src">E3 ubiquitin-protein ligase TRIM7</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 93.0, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">93.0<div class="src">85.5 whole</div></td>
+<td>21 residues, <span class="det">detected</span><div class="src">detected: A1IU9 in 9hin chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">34</td>
+<td>Bromodomain protein 1<div class="src">Q8IJ72</div><div class="src">Bromodomain protein 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 93.0, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">93.0<div class="src">82.4 whole</div></td>
+<td>11 residues, <span class="det">detected</span><div class="src">detected: I5K in 9hhc chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">35</td>
+<td>CylI<div class="src">K7SIG4</div><div class="src">CylI</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 93.2, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">93.2<div class="src">95.5 whole</div></td>
+<td>20 residues, <span class="det">detected</span><div class="src">detected: A1D7D in 8yst chain B</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">36</td>
+<td>Proliferating cell nuclear antigen<div class="src">P12004</div><div class="src">Proliferating cell nuclear antigen</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 93.4, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">93.4<div class="src">94.3 whole</div></td>
+<td>17 residues, <span class="det">detected</span><div class="src">detected: E0G in 9n3l chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">37</td>
+<td>Cytidylate kinase<div class="src">Q5SL35</div><div class="src">Cytidylate kinase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 94.3, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">94.3<div class="src">93.7 whole</div></td>
+<td>18 residues, <span class="det">detected</span><div class="src">detected: C5P in 7ckj chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">38</td>
+<td>Gephyrin<div class="src">Q03555</div><div class="src">Gephyrin</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 94.4, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">94.4<div class="src">81.5 whole</div></td>
+<td>21 residues, <span class="det">detected</span><div class="src">detected: ADP in 6fgc chain A</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">39</td>
+<td>Hepatoma-derived growth factor-related protein 2<div class="src">Q7Z4V5</div><div class="src">Hepatoma-derived growth factor-related protein 2</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b2">ELEVATED</span><div class="src">pocket pLDDT 94.4, band 2 of 5 (91.8–94.6)</div></td>
+<td class="num">94.4<div class="src">59.9 whole</div></td>
+<td>8 residues, <span class="det">detected</span><div class="src">detected: A1AM6 in 7hgr chain B</div></td>
+<td class="src">19% of 145 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (13% of 182 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">40</td>
+<td>Bifunctional arginine dihydrolase/ornithine cyclodeaminase AgrE<div class="src">Q8YMD9</div><div class="src">Bifunctional arginine dihydrolase/ornithine cyclodeaminase AgrE</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 94.6, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">94.6<div class="src">92.0 whole</div></td>
+<td>29 residues, <span class="det">detected</span><div class="src">detected: NAD in 6lrg chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">41</td>
+<td>Cryptochrome-1<div class="src">P97784</div><div class="src">Cryptochrome-1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 94.7, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">94.7<div class="src">83.0 whole</div></td>
+<td>20 residues, <span class="det">detected</span><div class="src">detected: GOF in 7d1c chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">42</td>
+<td>Thiol:disulfide interchange protein DsbA<div class="src">P32557</div><div class="src">Thiol:disulfide interchange protein DsbA</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 94.8, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">94.8<div class="src">93.0 whole</div></td>
+<td>14 residues, <span class="det">detected</span><div class="src">detected: TCH in 7lui chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">43</td>
+<td>2-oxoglutarate-dependent ethylene/succinate-forming enzyme<div class="src">P32021</div><div class="src">2-oxoglutarate-dependent ethylene/succinate-forming enzyme</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.0, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">95.0<div class="src">94.4 whole</div></td>
+<td>15 residues, <span class="det">detected</span><div class="src">detected: OGA in 5lun chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">44</td>
+<td>Glycoside hydrolase family 57 N-terminal domain-containing protein<div class="src">O66934</div><div class="src">Glycoside hydrolase family 57 N-terminal domain-containing protein</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.2, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">95.2<div class="src">94.9 whole</div></td>
+<td>8 residues, <span class="det">detected</span><div class="src">detected: BGC in 9ii1 chain B</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">45</td>
+<td>Beta-hexosaminidase<div class="src">Q5FA94</div><div class="src">Beta-hexosaminidase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.2, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">95.2<div class="src">93.8 whole</div></td>
+<td>17 residues, <span class="det">detected</span><div class="src">detected: C76 in 6jtk chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">46</td>
+<td>nucleoside-diphosphate kinase<div class="src">Q5CR64</div><div class="src">nucleoside-diphosphate kinase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.3, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">95.3<div class="src">88.9 whole</div></td>
+<td>15 residues, <span class="det">detected</span><div class="src">detected: ATP in 9pfy chain C</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">47</td>
+<td>Peptidyl-prolyl cis-trans isomerase FKBP1A<div class="src">P62942</div><div class="src">Peptidyl-prolyl cis-trans isomerase FKBP1A</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.4, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">95.4<div class="src">96.3 whole</div></td>
+<td>16 residues, <span class="det">detected</span><div class="src">detected: OOZ in 6yf3 chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">48</td>
+<td>Chalcone synthase 1<div class="src">A2ZEX7</div><div class="src">Chalcone synthase 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.7, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">95.7<div class="src">96.6 whole</div></td>
+<td>40 residues, <span class="det">detected</span><div class="src">detected: largest buried cavity on the AlphaFold model, 40 residues (geometric, unvalidated)</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">49</td>
+<td>Nucleoside deoxyribosyltransferase<div class="src">Q9R5V5</div><div class="src">Nucleoside deoxyribosyltransferase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.8, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">95.8<div class="src">97.3 whole</div></td>
+<td>17 residues, <span class="det">detected</span><div class="src">detected: DCZ in 9f09 chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">50</td>
+<td>Metallo-beta-lactamase type 2<div class="src">C7C422</div><div class="src">Metallo-beta-lactamase type 2</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.9, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">95.9<div class="src">91.0 whole</div></td>
+<td>10 residues, <span class="det">detected</span><div class="src">detected: SIN in 5xp6 chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">51</td>
+<td>Bromodomain-containing protein 2<div class="src">P25440</div><div class="src">Bromodomain-containing protein 2</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.0, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.0<div class="src">64.1 whole</div></td>
+<td>13 residues, <span class="det">detected</span><div class="src">detected: 6B3 in 5ig6 chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">52</td>
+<td>Pyrimidine/purine nucleotide 5&#x27;-monophosphate nucleosidase<div class="src">P0ADR8</div><div class="src">Pyrimidine/purine nucleotide 5&#x27;-monophosphate nucleosidase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.0, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.0<div class="src">92.9 whole</div></td>
+<td>8 residues, <span class="det">detected</span><div class="src">detected: 0O2 in 9hs1 chain B</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">53</td>
+<td>3-dehydroquinate dehydratase<div class="src">P24670</div><div class="src">3-dehydroquinate dehydratase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.1, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.1<div class="src">97.3 whole</div></td>
+<td>16 residues, <span class="det">detected</span><div class="src">detected: FQZ in 6h5g chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">54</td>
+<td>Corrinoid adenosyltransferase<div class="src">P9WP99</div><div class="src">Corrinoid adenosyltransferase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.1, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.1<div class="src">94.2 whole</div></td>
+<td>14 residues, <span class="det">detected</span><div class="src">detected: B12 in 6wgs chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">55</td>
+<td>Peptidoglycan D,D-transpeptidase FtsI<div class="src">P0AD68</div><div class="src">Peptidoglycan D,D-transpeptidase FtsI</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.2, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.2<div class="src">90.7 whole</div></td>
+<td>7 residues, <span class="det">detected</span><div class="src">detected: 29N in 8rtz chain AAA</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">56</td>
+<td>Ketol-acid reductoisomerase (NADP(+))<div class="src">Q04M32</div><div class="src">Ketol-acid reductoisomerase (NADP(+))</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.2, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.2<div class="src">95.5 whole</div></td>
+<td>27 residues, <span class="det">detected</span><div class="src">detected: NAP in 6l2i chain B</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">57</td>
+<td>Peptidoglycan D,D-transpeptidase FtsI<div class="src">G3XD46</div><div class="src">Peptidoglycan D,D-transpeptidase FtsI</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.2, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.2<div class="src">92.0 whole</div></td>
+<td>18 residues, <span class="det">detected</span><div class="src">detected: S08 in 7au1 chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">58</td>
+<td>ATP-dependent Clp protease proteolytic subunit<div class="src">Q9JZ38</div><div class="src">ATP-dependent Clp protease proteolytic subunit</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.3, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.3<div class="src">94.3 whole</div></td>
+<td>11 residues, <span class="det">detected</span><div class="src">detected: KHS in 6w9t chain F</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">59</td>
+<td>3-oxoacyl-[acyl-carrier-protein] reductase<div class="src">V5VHN7</div><div class="src">3-oxoacyl-[acyl-carrier-protein] reductase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.3, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.3<div class="src">96.8 whole</div></td>
+<td>33 residues, <span class="det">detected</span><div class="src">detected: NAP in 6t62 chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">60</td>
+<td>6-dimethylallyltryptophan synthase<div class="src">D6RT90</div><div class="src">6-dimethylallyltryptophan synthase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.4, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.4<div class="src">89.8 whole</div></td>
+<td>14 residues, <span class="det">detected</span><div class="src">detected: E9M in 7w8y chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">61</td>
+<td>Bisphosphoglycerate mutase<div class="src">P07738</div><div class="src">Bisphosphoglycerate mutase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.4, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.4<div class="src">95.7 whole</div></td>
+<td>14 residues, <span class="det">detected</span><div class="src">detected: PGA in 7thi chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">62</td>
+<td>Serine protease 1<div class="src">P00760</div><div class="src">Serine protease 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.4, band 3 of 5 (94.6–96.4)</div></td>
+<td class="num">96.4<div class="src">93.1 whole</div></td>
+<td>18 residues, <span class="det">detected</span><div class="src">detected: BEN in 4i8h chain A</div></td>
+<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
+</tr>
+<tr>
+<td class="num">63</td>
+<td>Chitinase<div class="src">Q8I6X8</div><div class="src">Chitinase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.5, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.5<div class="src">93.3 whole</div></td>
+<td>14 residues, <span class="det">detected</span><div class="src">detected: 68X in 8hw8 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">64</td>
+<td>Uncharacterized protein<div class="src">A0A1L9TCT0</div><div class="src">Uncharacterized protein</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.5, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.5<div class="src">92.2 whole</div></td>
+<td>22 residues, <span class="det">detected</span><div class="src">detected: A1EMO in 9m2y chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">65</td>
+<td>Casein kinase II subunit alpha-1<div class="src">Q08467</div><div class="src">Casein kinase II subunit alpha-1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.5, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.5<div class="src">86.8 whole</div></td>
+<td>8 residues, <span class="det">detected</span><div class="src">detected: IHP in 9tfx chain AAAA</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">66</td>
+<td>Tryparedoxin<div class="src">O77404</div><div class="src">Tryparedoxin</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.5, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.5<div class="src">94.7 whole</div></td>
+<td>10 residues, <span class="det">detected</span><div class="src">detected: FFN in 6gxg chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">67</td>
+<td>ATP-dependent Clp protease proteolytic subunit<div class="src">P0A6G7</div><div class="src">ATP-dependent Clp protease proteolytic subunit</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.6, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.6<div class="src">92.8 whole</div></td>
+<td>23 residues, <span class="det">detected</span><div class="src">detected: CMQ in 2fzs chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">68</td>
+<td>Trans-O-hydroxybenzylidenepyruvate hydratase-aldolase<div class="src">Q51947</div><div class="src">Trans-O-hydroxybenzylidenepyruvate hydratase-aldolase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.7, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.7<div class="src">96.4 whole</div></td>
+<td>19 residues, <span class="det">detected</span><div class="src">detected: KRN in 8do5 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">69</td>
+<td>cysteine-S-conjugate beta-lyase<div class="src">A0A9X7GT53</div><div class="src">cysteine-S-conjugate beta-lyase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.8, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.8<div class="src">97.1 whole</div></td>
+<td>10 residues, <span class="det">detected</span><div class="src">detected: OO0 in 9kau chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">70</td>
+<td>Avidin<div class="src">P02701</div><div class="src">Avidin</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.8, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.8<div class="src">90.8 whole</div></td>
+<td>20 residues, <span class="det">detected</span><div class="src">detected: V8M in 6xnd chain B</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">71</td>
+<td>Geranyl diphosphate phosphohydrolase<div class="src">M4I1C6</div><div class="src">Geranyl diphosphate phosphohydrolase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.9, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.9<div class="src">93.4 whole</div></td>
+<td>17 residues, <span class="det">detected</span><div class="src">detected: GPP in 6ypf chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">72</td>
+<td>Inositol-tetrakisphosphate 1-kinase<div class="src">Q13572</div><div class="src">Inositol-tetrakisphosphate 1-kinase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.9, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.9<div class="src">83.0 whole</div></td>
+<td>29 residues, <span class="det">detected</span><div class="src">detected: ANP in 2q7d chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">73</td>
+<td>Chloride intracellular channel protein 1<div class="src">O00299</div><div class="src">Chloride intracellular channel protein 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.9, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.9<div class="src">94.2 whole</div></td>
+<td>10 residues, <span class="det">detected</span><div class="src">detected: GSH in 1k0n chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">74</td>
+<td>Methylated-DNA--protein-cysteine methyltransferase<div class="src">Q973C7</div><div class="src">Methylated-DNA--protein-cysteine methyltransferase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.9, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">96.9<div class="src">96.0 whole</div></td>
+<td>16 residues, <span class="det">detected</span><div class="src">detected: J03 in 7e1p chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">75</td>
+<td>PLP-dependent aminotransferase MppQ<div class="src">Q643B9</div><div class="src">PLP-dependent aminotransferase MppQ</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.0, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.0<div class="src">90.4 whole</div></td>
+<td>17 residues, <span class="det">detected</span><div class="src">detected: PMP in 8tn3 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">76</td>
+<td>6-dehydroglucose reductase<div class="src">A9CEY6</div><div class="src">6-dehydroglucose reductase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.0, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.0<div class="src">97.7 whole</div></td>
+<td>28 residues, <span class="det">detected</span><div class="src">detected: NAP in 7bc1 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">77</td>
+<td>Deoxyribose-phosphate aldolase<div class="src">P0A6L0</div><div class="src">Deoxyribose-phosphate aldolase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.1, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.1<div class="src">96.4 whole</div></td>
+<td>21 residues, <span class="det">detected</span><div class="src">detected: HPD in 1jcl chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">78</td>
+<td>Uncharacterized hydrolase SAOUHSC_02900<div class="src">Q2FV39</div><div class="src">Uncharacterized hydrolase SAOUHSC_02900</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.2, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.2<div class="src">96.7 whole</div></td>
+<td>6 residues, <span class="det">detected</span><div class="src">detected: A1BA1 in 9dro chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">79</td>
+<td>dCTP deaminase<div class="src">Q8X251</div><div class="src">dCTP deaminase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.2, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.2<div class="src">97.3 whole</div></td>
+<td>16 residues, <span class="det">detected</span><div class="src">detected: UMP in 9ln3 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">80</td>
+<td>Ketohexokinase<div class="src">P97328</div><div class="src">Ketohexokinase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.3, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.3<div class="src">97.2 whole</div></td>
+<td>24 residues, <span class="det">detected</span><div class="src">detected: ADP in 6p2d chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">81</td>
+<td>DNA damage-binding protein 1<div class="src">Q16531</div><div class="src">DNA damage-binding protein 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.3, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.3<div class="src">92.0 whole</div></td>
+<td>8 residues, <span class="det">detected</span><div class="src">detected: TLA in 9bbg chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">82</td>
+<td>Beta-hydroxyacid dehydrogenase, 3-hydroxyisobutyrate dehydrogenase<div class="src">E2PUR9</div><div class="src">Beta-hydroxyacid dehydrogenase, 3-hydroxyisobutyrate dehydrogenase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.3, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.3<div class="src">96.5 whole</div></td>
+<td>24 residues, <span class="det">detected</span><div class="src">detected: NDP in 7y8n chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">83</td>
+<td>Programmed cell death 1 ligand 1<div class="src">Q9NZQ7</div><div class="src">Programmed cell death 1 ligand 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.4, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.4<div class="src">88.3 whole</div></td>
+<td>14 residues, <span class="det">detected</span><div class="src">detected: A1IZJ in 9i0u chain B</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">84</td>
+<td>O-acetylhomoserine/O-acetylserine sulfhydrylase<div class="src">E4QC33</div><div class="src">O-acetylhomoserine/O-acetylserine sulfhydrylase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.4, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.4<div class="src">95.9 whole</div></td>
+<td>10 residues, <span class="det">detected</span><div class="src">detected: ETE in 8sf6 chain E</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">85</td>
+<td>Glutathione S-transferase E14<div class="src">Q7JYX0</div><div class="src">Glutathione S-transferase E14</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.4, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.4<div class="src">93.1 whole</div></td>
+<td>17 residues, <span class="det">detected</span><div class="src">detected: GSH in 6t2t chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">86</td>
+<td>ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1<div class="src">P28907</div><div class="src">ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.4, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.4<div class="src">90.9 whole</div></td>
+<td>16 residues, <span class="det">detected</span><div class="src">detected: CXR in 2o3s chain B</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">87</td>
+<td>Tetanus toxin<div class="src">P04958</div><div class="src">Tetanus toxin</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.5<div class="src">93.8 whole</div></td>
+<td>8 residues, <span class="det">detected</span><div class="src">detected: BTB in 7by4 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">88</td>
+<td>Periplasmic substrate-binding transport protein<div class="src">A0A085U4N5</div><div class="src">Periplasmic substrate-binding transport protein</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.5<div class="src">91.9 whole</div></td>
+<td>7 residues, <span class="det">detected</span><div class="src">detected: NTA in 9ht5 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">89</td>
+<td>Acetyl-CoA C-acyltransferase<div class="src">A0A915Q9D3</div><div class="src">Acetyl-CoA C-acyltransferase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.5<div class="src">95.6 whole</div></td>
+<td>21 residues, <span class="det">detected</span><div class="src">detected: 3KI in 7fea chain B</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">90</td>
+<td>S-adenosylmethionine synthase<div class="src">Q58605</div><div class="src">S-adenosylmethionine synthase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.5<div class="src">95.7 whole</div></td>
+<td>13 residues, <span class="det">detected</span><div class="src">detected: 6IH in 7p8m chain C</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">91</td>
+<td>Sigma non-opioid intracellular receptor 1<div class="src">Q6DCU6</div><div class="src">Sigma non-opioid intracellular receptor 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.5<div class="src">96.4 whole</div></td>
+<td>20 residues, <span class="det">detected</span><div class="src">detected: STR in 8w4b chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">92</td>
+<td>S-norcoclaurine synthase<div class="src">Q67A25</div><div class="src">S-norcoclaurine synthase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.6, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.6<div class="src">87.1 whole</div></td>
+<td>20 residues, <span class="det">detected</span><div class="src">detected: KCZ in 6rp3 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">93</td>
+<td>Hydroxylase<div class="src">O05773</div><div class="src">Hydroxylase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.6, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.6<div class="src">96.9 whole</div></td>
+<td>20 residues, <span class="det">detected</span><div class="src">detected: FMN in 7f72 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">94</td>
+<td>Protein arginine N-methyltransferase 6<div class="src">Q6NZB1</div><div class="src">Protein arginine N-methyltransferase 6</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.6, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.6<div class="src">90.8 whole</div></td>
+<td>26 residues, <span class="det">detected</span><div class="src">detected: SFG in 4c04 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">95</td>
+<td>Endoplasmic reticulum chaperone BiP<div class="src">P11021</div><div class="src">Endoplasmic reticulum chaperone BiP</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.7, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.7<div class="src">90.0 whole</div></td>
+<td>25 residues, <span class="det">detected</span><div class="src">detected: ADP in 9i5y chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">96</td>
+<td>Cathepsin K<div class="src">P43235</div><div class="src">Cathepsin K</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.7, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.7<div class="src">94.9 whole</div></td>
+<td>20 residues, <span class="det">detected</span><div class="src">detected: 3XT in 4x6h chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">97</td>
+<td>Lysozyme C<div class="src">P00698</div><div class="src">Lysozyme C</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.7, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.7<div class="src">93.9 whole</div></td>
+<td>6 residues, <span class="det">detected</span><div class="src">detected: DO3 in 8zst chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">98</td>
+<td>Farnesyl pyrophosphate synthase<div class="src">Q86C09</div><div class="src">Farnesyl pyrophosphate synthase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.7, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.7<div class="src">95.9 whole</div></td>
+<td>8 residues, <span class="det">detected</span><div class="src">detected: PK7 in 5qtf chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">99</td>
+<td>Choline O-acetyltransferase<div class="src">P28329</div><div class="src">Choline O-acetyltransferase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.9, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.9<div class="src">83.9 whole</div></td>
+<td>19 residues, <span class="det">detected</span><div class="src">detected: A1IAO in 9f85 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">100</td>
+<td>Formate dehydrogenase<div class="src">A0A0A1EQY0</div><div class="src">Formate dehydrogenase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.9, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.9<div class="src">98.1 whole</div></td>
+<td>38 residues, <span class="det">detected</span><div class="src">detected: NAD in 6d4b chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">101</td>
+<td>Beta-lactamase<div class="src">Q8RLA6</div><div class="src">Beta-lactamase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.9, band 4 of 5 (96.4–97.9)</div></td>
+<td class="num">97.9<div class="src">92.1 whole</div></td>
+<td>15 residues, <span class="det">detected</span><div class="src">detected: JW1 in 5tg4 chain A</div></td>
+<td class="src">3% of 209 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (7% of 182 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">102</td>
+<td>4-hydroxy-tetrahydrodipicolinate synthase<div class="src">A0A0F4VK59</div><div class="src">4-hydroxy-tetrahydrodipicolinate synthase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.0, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.0<div class="src">97.6 whole</div></td>
+<td>17 residues, <span class="det">detected</span><div class="src">detected: E8U in 7mjf chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">103</td>
+<td>Peptidyl-prolyl cis-trans isomerase A<div class="src">P62937</div><div class="src">Peptidyl-prolyl cis-trans isomerase A</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.1, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.1<div class="src">98.1 whole</div></td>
+<td>19 residues, <span class="det">detected</span><div class="src">detected: A1BEA in 9e3s chain D</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">104</td>
+<td>Glutathione S-transferase P 1<div class="src">P19157</div><div class="src">Glutathione S-transferase P 1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.2, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.2<div class="src">97.9 whole</div></td>
+<td>18 residues, <span class="det">detected</span><div class="src">detected: GTB in 8c5d chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">105</td>
+<td>Lectin OAA<div class="src">P84330</div><div class="src">Lectin OAA</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.3, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.3<div class="src">98.2 whole</div></td>
+<td>6 residues, <span class="det">detected</span><div class="src">detected: CXS in 9auq chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">106</td>
+<td>Concanavalin-Br<div class="src">P55915</div><div class="src">Concanavalin-Br</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.3, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.3<div class="src">96.4 whole</div></td>
+<td>6 residues, <span class="det">detected</span><div class="src">detected: MMA in 1qdc chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">107</td>
+<td>4-hydroxybenzaldehyde dehydrogenase (NADP(+))<div class="src">Q59702</div><div class="src">4-hydroxybenzaldehyde dehydrogenase (NADP(+))</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.3, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.3<div class="src">97.5 whole</div></td>
+<td>11 residues, <span class="det">detected</span><div class="src">detected: A1EDC in 21cj chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">108</td>
+<td>Phenazine biosynthesis protein A/B<div class="src">Q396C9</div><div class="src">Phenazine biosynthesis protein A/B</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.4, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.4<div class="src">95.7 whole</div></td>
+<td>21 residues, <span class="det">detected</span><div class="src">detected: A1IAD in 9f8n chain B</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">109</td>
+<td>Acetylcholinesterase<div class="src">P04058</div><div class="src">Acetylcholinesterase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.4, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.4<div class="src">93.3 whole</div></td>
+<td>25 residues, <span class="det">detected</span><div class="src">detected: 8UH in 7ais chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">110</td>
+<td>Clan CA, family C40, NlpC/P60 superfamily cysteine peptidase<div class="src">A2FQ38</div><div class="src">Clan CA, family C40, NlpC/P60 superfamily cysteine peptidase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.4, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.4<div class="src">89.6 whole</div></td>
+<td>11 residues, <span class="det">detected</span><div class="src">detected: E64 in 8ev5 chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">111</td>
+<td>Macrophage migration inhibitory factor<div class="src">P14174</div><div class="src">Macrophage migration inhibitory factor</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.4, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.4<div class="src">98.6 whole</div></td>
+<td>8 residues, <span class="det">detected</span><div class="src">detected: A1AQU in 9bnq chain B</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">112</td>
+<td>Carbonic anhydrase 2<div class="src">P00918</div><div class="src">Carbonic anhydrase 2</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.5, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.5<div class="src">97.4 whole</div></td>
+<td>17 residues, <span class="det">detected</span><div class="src">detected: SUA in 3k34 chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">113</td>
+<td>Beta-glucuronidase<div class="src">D2Q7B1</div><div class="src">Beta-glucuronidase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.6, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.6<div class="src">93.9 whole</div></td>
+<td>15 residues, <span class="det">detected</span><div class="src">detected: SJ5 in 6ldb chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">114</td>
+<td>Beta-lactamase<div class="src">Q6ZXB6</div><div class="src">Beta-lactamase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.7, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.7<div class="src">93.1 whole</div></td>
+<td>18 residues, <span class="det">detected</span><div class="src">detected: MK7 in 8ehh chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">115</td>
+<td>Beta-lactamase<div class="src">A0A0H3KN52</div><div class="src">Beta-lactamase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.7, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.7<div class="src">90.3 whole</div></td>
+<td>18 residues, <span class="det">detected</span><div class="src">detected: NXL in 7doo chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">116</td>
+<td>Beta-lactamase<div class="src">C8CP57</div><div class="src">Beta-lactamase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.7, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.7<div class="src">93.2 whole</div></td>
+<td>14 residues, <span class="det">detected</span><div class="src">detected: TSL in 6j2b chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">117</td>
+<td>Beta-glucosidase<div class="src">A0A2I4PGZ0</div><div class="src">Beta-glucosidase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.8, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.8<div class="src">96.5 whole</div></td>
+<td>18 residues, <span class="det">detected</span><div class="src">detected: SA0 in 6rjo chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">118</td>
+<td>Beta-galactosidase III<div class="src">Q93GI5</div><div class="src">Beta-galactosidase III</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.8, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.8<div class="src">97.7 whole</div></td>
+<td>13 residues, <span class="det">detected</span><div class="src">detected: GLA in 8ibs chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">119</td>
+<td>Asl1-like glycosyl hydrolase catalytic domain-containing protein<div class="src">A0A179UGT5</div><div class="src">Asl1-like glycosyl hydrolase catalytic domain-containing protein</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.8, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.8<div class="src">93.1 whole</div></td>
+<td>9 residues, <span class="det">detected</span><div class="src">detected: BGC in 6ub1 chain B</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">120</td>
+<td>Endo-1,4-beta-xylanase<div class="src">P23360</div><div class="src">Endo-1,4-beta-xylanase</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.9, band 5 of 5 (&gt; 97.9)</div></td>
+<td class="num">98.9<div class="src">94.8 whole</div></td>
+<td>7 residues, <span class="det">detected</span><div class="src">detected: 6NT in 7k4z chain A</div></td>
+<td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
+<td class="act no">dock the single frame</td>
+</tr>
+</tbody></table>
+<h2>What this is, and what it is not</h2>
+<ul>
+<li>flexflag flags risk. It does not predict the other conformation, does not run docking, and makes no claim about any compound.</li>
+<li>The bands are empirical. Each rate is the fraction of pockets in that band that reshaped by more than 2 Å between an empty and a bound crystal structure: 912 APObind pockets (discovery) and 833 PDB-2019+ pockets released after AlphaFold2&#x27;s training cutoff (external, frozen rule). They are not probabilities for a target unlike those.</li>
+<li>Discrimination is moderate: AUROC 0.76 [0.71, 0.81] on the external set. Even in the riskiest band about three in four pockets do not move more than 2 Å.</li>
+<li>The pocket definition drives the answer. Rows marked &#x27;detected&#x27; had no pocket supplied, and a different pocket gives a different verdict.</li>
+<li>Known blind spot: a rigid, well-predicted domain closing over a pocket. Adenylate kinase moves 6 Å and scores &#x27;moderate&#x27;.</li>
+<li>The rule is frozen (flexflag/rule.json) and was not retuned for this run.</li>
+</ul>
+<footer>
+<p>Label: P(binding-site C-alpha RMSD &gt; 2 A between apo and holo) from the mean AlphaFold pLDDT over the pocket residues. Fit on APObind; validated on PDB-2019+.</p>
+<p>Reproduce a row with <code>flexflag check &lt;accession&gt; --from-pdb &lt;entry&gt;</code>. Method, datasets and stress tests: the flexflag README.</p>
+</footer></main></body></html>

@@ -66,6 +66,63 @@ domains closing over a well-predicted pocket.
 match) and refuses otherwise. Without a pocket, `flexflag check <UniProt>` declines to
 flag, because whole-protein pLDDT carries no signal (below).
 
+### A whole target list: where to spend ensemble compute
+
+One target is a verdict. A list of targets is a budget decision — which of them deserve
+the ensemble sampling nobody can afford to run on all of them. `flexflag batch` ranks
+the list, gives **every row a recommended action**, and prices the routing.
+
+```bash
+flexflag batch targets.csv -o report.html              # your table: uniprot / pdb / residues
+flexflag batch P24941 Q9HWI0 ... -o report.html        # or bare accessions, nothing local
+```
+
+```
+120 targets · 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) · 81 to dock as a single frame
+
+Compute: 39 ensemble runs instead of 120 ensemble runs — 81 ensemble runs less (68%);
+estimate, not a measurement: 1 ensemble run per target (the documented default;
+--cost-per-ensemble / --cost-unit to change it).
+What that buys: on the external set's band rates (n = 833), those 39 targets hold about
+8.3 of the 11.8 targets expected to reshape by more than 2 Å (70% of them).
+Pockets: 120 of 120 were detected rather than supplied. A different pocket definition
+gives a different verdict, so check those rows.
+flexflag flags risk. It does not predict the other conformation, and the band cut above
+is a budget policy, not part of the validated rule.
+```
+
+That run took 120 bare accessions and no local files. Ensembles on the 39 riskiest
+rather than all 120 is **a third of the compute, still covering about 70% of the
+targets the band rates expect to move** — an expectation over a list with this band
+composition, not a probability for any one target.
+
+The compute figure is **yours**: the default unit is one abstract "ensemble run", and
+every cost line says it is an estimate and names the unit cost it used.
+`--cost-per-ensemble 120 --cost-unit GPU-hours` prices it in your units. Where to cut
+the list (`--ensemble-bands`, default 2) is a budget policy, not part of the rule —
+the rule and its band rates do not move.
+
+Given only an accession, flexflag borrows the pocket from the best-resolution
+ligand-bound PDB entry of the same protein, which is the definition every number here
+was measured with — 118 of the 120 above. Failing that it falls back to a geometric
+cavity scan and **says so in that row**, because that mode is weaker (Section 4
+measures how much). A pocket you supply always wins over either.
+
+As a pipeline step, it hands your table back with columns added — same rows, same
+order, nothing removed — and can stamp the verdict into the receptor files themselves
+as `REMARK 999`:
+
+```bash
+flexflag annotate targets.csv                     # -> targets.flexflag.csv
+flexflag batch receptors/*.cif --stamp-dir prepared/
+```
+
+Full worked example over 120 external-set accessions, with no local structure files:
+[`results/batch/`](results/batch/) (the list, the ranked table, the JSON and the HTML
+report). Those targets come from the evaluation set, so it illustrates the output
+rather than being new predictions. Details and the full column list:
+[triage-at-scale](docs/triage-at-scale.md).
+
 ## Results
 
 Label: binding-site Cα RMSD between apo and holo after superposing the site; > 2 Å =
