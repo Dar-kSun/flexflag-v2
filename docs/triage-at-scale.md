@@ -99,22 +99,51 @@ from, and the summary counts how many were detected rather than supplied.
 
 | Mode | What it does | Validated? |
 |---|---|---|
-| `ligand` | Borrows the pocket from the best-resolution ligand-bound X-ray entry of the same protein (RCSB search by UniProt), then residues within 5 Å of the largest ligand | **Yes** — this is exactly the definition every published number was measured with |
-| `geometric` | The most buried cavity on the AlphaFold model itself, by a LIGSITE-style grid scan. No ligand, no training, no extra tools | **No.** Measured in [Validating the fallback](#validating-the-fallback) and reported as unvalidated in each row |
-| `auto` (default) | `ligand`, falling back to `geometric` | Mixed; each row says which it got |
-| `none` | Declines to flag rather than guess | — |
+| `auto` (default) | The ligand search, and **declines** if it fails | **Yes**, when it answers |
+| `ligand` | Same as `auto`: borrows the pocket from the best-resolution ligand-bound X-ray entry of the same protein (RCSB search by UniProt), then residues within 5 Å of the largest ligand | **Yes** — exactly the definition every published number was measured with |
+| `geometric` | Guesses: the most buried cavity on the AlphaFold model, by a LIGSITE-style grid scan. No ligand, no training, no extra tools | **Measured, and it does not work** — see below. Opt-in only, and every row it makes carries the number |
+| `none` | Never detects a pocket | — |
 
 A supplied pocket is always preferred to any of these. If you know your pocket, pass
 it — in a `residues` column, or with `flexflag check --residues`.
 
-### Validating the fallback
+The ligand search opens up to the 15 best-resolution entries before giving up, because
+the RCSB query can only ask for "has a non-polymer" while the label definition is
+stricter: peptides, buffers, glycans and ions are not ligands. ABL1 is the worked
+example — 71 ligand-bound entries, of which the first eight by resolution are peptide
+and myristate complexes and the ninth is a real inhibitor complex.
 
-The geometric fallback was a code path with no number attached to it, which is the
-thing this repo's [CLAUDE.md](../CLAUDE.md) warns against. `scripts/15_detect.py`
-measures it on both datasets using the same true pockets, labels, cluster splits and
-bootstrap as the P2Rank check (R6), so the two ligand-free modes read side by side:
-results in [`results/robustness/detect.md`](../results/robustness/detect.md), and in
-Section 4 of the README.
+### The fallback was measured, and then stopped being a fallback
+
+The geometric mode was a code path with no number attached to it, which is the thing
+this repo's [CLAUDE.md](../CLAUDE.md) warns against. `scripts/15_detect.py` measures it
+on both datasets using the same true pockets, labels, cluster splits and bootstrap as
+the P2Rank check (R6), so every ligand-free option reads side by side
+([`results/robustness/detect.md`](../results/robustness/detect.md)):
+
+| Pocket fed to the frozen rule | AUROC, discovery | AUROC, external |
+|---|---|---|
+| Real ligand pocket (reference) | 0.69 | 0.78 |
+| P2Rank top-1 (R6, needs Java + P2Rank) | 0.58 | 0.67 |
+| **Largest geometric cavity (built in)** | **0.46 — chance** | **0.61** |
+
+It recovers the true pocket 36–44% of the time, and its cavities run to the
+40-residue cap where the true pockets have a median of 17 residues. On the discovery
+set the resulting verdict carries no information at all.
+
+**So `auto` no longer falls back to it.** Handing someone a confident-looking band
+built on a chance-level pocket is worse than saying nothing, so the default declines
+and the message names the opt-in and what it would cost:
+
+```
+could not flag: no usable ligand pocket in the 15 best-resolution of 71 ligand-bound
+entries of P00519 (...). Supply the pocket residues, or a structure with a ligand in
+it. --pocket-mode geometric will guess at the pocket, but it is measured at AUROC 0.61
+against 0.78 for a real ligand pocket, so the verdict would not mean much
+```
+
+This matters rarely: on the 120-target example, 118 of 120 got the validated
+ligand-derived definition.
 
 ## Pipeline integration: no new file format
 

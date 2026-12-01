@@ -64,9 +64,11 @@ def check_cmd(
 # ---------------------------------------------------------------- shared options
 
 HELP_POCKET_MODE = (
-    "When no pocket is given: 'ligand' borrows it from a ligand-bound PDB entry of the "
-    "same protein, 'geometric' finds the largest buried cavity on the AlphaFold model "
-    "(unvalidated), 'auto' tries ligand then geometric, 'none' declines to flag."
+    "When no pocket is given: 'auto' (default) and 'ligand' borrow it from a "
+    "ligand-bound PDB entry of the same protein, which is the validated definition, "
+    "and decline if there is none; 'geometric' guesses at the largest buried cavity on "
+    "the AlphaFold model, which is measured at AUROC 0.61 against 0.78 for a real "
+    "ligand pocket, so use it knowing that; 'none' never detects a pocket."
 )
 HELP_BANDS = (
     "Flag this many of the five pocket-pLDDT bands, riskiest first, for ensemble "

@@ -141,18 +141,46 @@ def test_no_ligand_bound_entry_is_a_clean_refusal(monkeypatch):
         pocket_from_ligand_search("P69441")
 
 
-def test_a_geometric_pocket_says_it_is_unvalidated(monkeypatch):
+@pytest.fixture
+def no_ligand_anywhere(monkeypatch):
+    """A protein the ligand search cannot help with, and a stand-in model."""
     import flexflag.data.alphafold as alphafold
     import flexflag.pockets as pockets
 
-    monkeypatch.setattr(
-        pockets, "pocket_from_ligand_search", lambda u, **k: (_ for _ in ()).throw(NoPocket("none"))
-    )
+    def fail(uniprot, **kwargs):
+        raise NoPocket(f"no ligand-bound X-ray structure of {uniprot} in the PDB")
+
+    monkeypatch.setattr(pockets, "pocket_from_ligand_search", fail)
     monkeypatch.setattr(alphafold, "model_path", lambda u: AKE)
-    pocket = detect("P69441", mode="auto")
+
+
+def test_auto_declines_rather_than_guessing_at_the_pocket(no_ligand_anywhere):
+    """The geometric scan was measured and does not work, so `auto` must not use it.
+
+    A chance-level pocket dressed as a risk band is worse than no answer, so the
+    default declines and the message says what to do instead.
+    """
+    with pytest.raises(NoPocket) as excinfo:
+        detect("P69441", mode="auto")
+    message = str(excinfo.value)
+    assert "no ligand-bound X-ray structure" in message  # why it could not be done
+    assert "Supply the pocket residues" in message  # what to do about it
+    assert "--pocket-mode geometric" in message  # the opt-in, named
+    assert "0.61" in message and "0.78" in message  # and what it would cost
+
+
+def test_ligand_mode_declines_for_the_same_reason(no_ligand_anywhere):
+    with pytest.raises(NoPocket, match="no ligand-bound X-ray structure"):
+        detect("P69441", mode="ligand")
+
+
+def test_geometric_is_available_on_purpose_and_carries_its_number(no_ligand_anywhere):
+    pocket = detect("P69441", mode="geometric")
     assert isinstance(pocket, Pocket)
     assert pocket.detected is True
-    assert "unvalidated" in pocket.provenance
+    assert "geometric" in pocket.provenance
+    assert "0.61" in pocket.provenance  # the measurement travels with the row
+    assert "treat as a guess" in pocket.provenance
 
 
 # ----------------------------------------------------- reading pLDDT from a model
