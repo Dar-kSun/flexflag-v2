@@ -55,17 +55,30 @@ def parse_residues(spec: str) -> list[int]:
 
 
 def _afdb(fn, uniprot: str):
-    """Call an AlphaFold DB accessor, turning HTTP failures into a plain LookupError."""
+    """Call an AlphaFold DB accessor, turning HTTP failures into a plain LookupError.
+
+    "Not found" and "the service would not serve us" are different problems, and a
+    batch run has to tell them apart: saying a valid accession does not exist because
+    the server was rate-limiting is worse than saying nothing.
+    """
     import requests
 
     from flexflag.data.cache import NotFound
 
     try:
         return fn(uniprot)
-    except (NotFound, requests.HTTPError):
+    except NotFound:
         raise LookupError(
             f"{uniprot} not found in AlphaFold DB (is it a UniProt accession?)"
         ) from None
+    except requests.HTTPError as e:
+        status = e.response.status_code if e.response is not None else "?"
+        if status == 404:
+            raise LookupError(
+                f"{uniprot} not found in AlphaFold DB (is it a UniProt accession?)"
+            ) from None
+        hint = " (rate-limited; try fewer --workers)" if status == 429 else ""
+        raise LookupError(f"AlphaFold DB returned HTTP {status} for {uniprot}{hint}") from None
     except requests.RequestException as e:
         raise LookupError(f"could not reach AlphaFold DB: {e}") from None
 
@@ -123,12 +136,21 @@ def pocket_from_pdb(uniprot: str, pdb: str) -> tuple[list[int], str]:
     return positions, f"{ligand.name} in {name} chain {chain}"
 
 
-def check(uniprot: str, pocket: list[int] | None = None, source: str | None = None) -> Report:
-    info = _afdb(alphafold.entry_info, uniprot)
-    plddt = _afdb(alphafold.plddt, uniprot)
+def score(
+    plddt: np.ndarray,
+    pocket: list[int] | None = None,
+    source: str | None = None,
+    uniprot: str = "",
+    description: str | None = None,
+) -> Report:
+    """Apply the frozen rule to a pLDDT profile. `pocket` holds 1-based positions in it.
+
+    Shared by `flexflag check` (pLDDT from AlphaFold DB) and `flexflag batch`, which can
+    also read pLDDT from the B-factor column of a local AlphaFold model.
+    """
     rep = Report(
         uniprot=uniprot,
-        description=info["description"],
+        description=description,
         length=len(plddt),
         protein_plddt=float(plddt.mean()),
     )
@@ -145,6 +167,12 @@ def check(uniprot: str, pocket: list[int] | None = None, source: str | None = No
     z = RULE["intercept"] + RULE["coef_site_plddt"] * rep.pocket_plddt
     rep.probability = 1 / (1 + math.exp(-z))
     return rep
+
+
+def check(uniprot: str, pocket: list[int] | None = None, source: str | None = None) -> Report:
+    info = _afdb(alphafold.entry_info, uniprot)
+    plddt = _afdb(alphafold.plddt, uniprot)
+    return score(plddt, pocket, source, uniprot=uniprot, description=info["description"])
 
 
 RISK_WORDS = ["highest", "elevated", "moderate", "low", "lowest"]

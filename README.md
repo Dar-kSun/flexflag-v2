@@ -1,6 +1,7 @@
 # flexflag
 
-**Before you dock into an AlphaFold structure, check whether the pocket holds still.**
+**Runs after structure retrieval, before docking: before you dock into an AlphaFold
+structure, check whether the pocket holds still.**
 On 833 protein structures released *after* AlphaFold2's training cutoff, pockets in the
 lowest fifth by **pocket pLDDT** reshaped by more than 2 Å between empty and
 ligand-bound **14× as often** as pockets in the top fifth (24% vs 1.7%). The rule was
@@ -9,10 +10,11 @@ chance** (AUROC 0.44 vs 0.76).
 
 ![Risk of pocket change by pocket pLDDT band, discovery and external sets](results/pocket_plddt_bands.png)
 
-> **Status: v0.1.2.** Datasets, labels, cluster-aware evaluation, the pLDDT baseline
+> **Status: v0.2.0.** Datasets, labels, cluster-aware evaluation, the pLDDT baseline
 > comparison, pre-declared external validation, pre-declared stress tests and the
-> `flexflag check` CLI are done and reproducible (`bash scripts/rebuild_all.sh`). See
-> [Status](#status) for what is scoped out.
+> `flexflag check`, `flexflag batch` and `flexflag annotate` CLI are done and
+> reproducible (`bash scripts/rebuild_all.sh`). See [Status](#status) for what is
+> scoped out.
 
 ## What this answers, and why
 
@@ -63,6 +65,64 @@ domains closing over a well-predicted pocket.
 `--from-pdb` checks that the PDB entry is actually of the given protein (≥ 90% sequence
 match) and refuses otherwise. Without a pocket, `flexflag check <UniProt>` declines to
 flag, because whole-protein pLDDT carries no signal (below).
+
+### A whole target list: where to spend ensemble compute
+
+One target is a verdict. A list of targets is a budget decision — which of them deserve
+the ensemble sampling nobody can afford to run on all of them. `flexflag batch` ranks
+the list, gives **every row a recommended action**, and prices the routing.
+
+```bash
+flexflag batch targets.csv -o report.html              # your table: uniprot / pdb / residues
+flexflag batch P24941 Q9HWI0 ... -o report.html        # or bare accessions, nothing local
+```
+
+```
+120 targets · 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) · 81 to dock as a single frame
+
+Compute: 39 ensemble runs instead of 120 ensemble runs — 81 ensemble runs less (68%);
+estimate, not a measurement: 1 ensemble run per target (the documented default;
+--cost-per-ensemble / --cost-unit to change it).
+What that buys: on the external set's band rates (n = 833), those 39 targets hold about
+8.3 of the 11.8 targets expected to reshape by more than 2 Å (70% of them).
+Pockets: 120 of 120 were detected rather than supplied. A different pocket definition
+gives a different verdict, so check those rows.
+flexflag flags risk. It does not predict the other conformation, and the band cut above
+is a budget policy, not part of the validated rule.
+```
+
+That run took 120 bare accessions and no local files. Ensembles on the 39 riskiest
+rather than all 120 is **a third of the compute, still covering about 70% of the
+targets the band rates expect to move** — an expectation over a list with this band
+composition, not a probability for any one target.
+
+The compute figure is **yours**: the default unit is one abstract "ensemble run", and
+every cost line says it is an estimate and names the unit cost it used.
+`--cost-per-ensemble 120 --cost-unit GPU-hours` prices it in your units. Where to cut
+the list (`--ensemble-bands`, default 2) is a budget policy, not part of the rule —
+the rule and its band rates do not move.
+
+Given only an accession, flexflag borrows the pocket from the best-resolution
+ligand-bound PDB entry of the same protein, which is the definition every number here
+was measured with — 118 of the 120 above. Failing that it falls back to a geometric
+cavity scan and **says so in that row**, because a pocket found without a ligand is
+weaker: Section 4 puts the comparable P2Rank mode at 0.67 against 0.76. A pocket you
+supply always wins over either.
+
+As a pipeline step, it hands your table back with columns added — same rows, same
+order, nothing removed — and can stamp the verdict into the receptor files themselves
+as `REMARK 999`:
+
+```bash
+flexflag annotate targets.csv                     # -> targets.flexflag.csv
+flexflag batch receptors/*.cif --stamp-dir prepared/
+```
+
+Full worked example over 120 external-set accessions, with no local structure files:
+[`results/batch/`](results/batch/) (the list, the ranked table, the JSON and the HTML
+report). Those targets come from the evaluation set, so it illustrates the output
+rather than being new predictions. Details and the full column list:
+[triage-at-scale](docs/triage-at-scale.md).
 
 ## Results
 
@@ -234,7 +294,7 @@ structure.
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"   # Windows: .venv\Scripts\
-pytest                                   # 22 tests, offline, a few seconds
+pytest                                   # 78 tests, offline, a few seconds
 bash scripts/rebuild_all.sh              # every dataset and result, ~1 h with a warm cache
 ```
 
@@ -253,6 +313,7 @@ Individual steps, in order:
 | `11_esm_embed.py`, `12_esm_eval.py` | ESM-2 embeddings (GPU recommended; `pip install torch fair-esm`) and evaluation |
 | `13_multipair.py` | Many ligands per protein |
 | `14_docking.py` | Docking validation with AutoDock Vina 1.2.7 (`pip install -e ".[docking]"` plus the Vina executable; `--hours` sets a time budget) |
+| `15_detect.py` | The built-in geometric pocket detector, measured on the same harness as `10_p2rank.py` (no extra tools) |
 
 `data/apobind_pairs.csv` (the APObind pair list) is committed. Regenerating it from
 APObind's `apobind_all.csv` needs one manual browser download (see
@@ -277,7 +338,9 @@ runs: `powershell -ExecutionPolicy Bypass -File scripts\overnight.ps1`.
   that close rigid, well-predicted domains over a pocket are invisible to pLDDT.
 - **The pocket must be supplied.** With P2Rank-predicted pockets and no ligand, AUROC
   drops to 0.58–0.67. A pocket that only forms on binding (cryptic) may be hard to
-  specify.
+  specify. `flexflag batch` over a bare accession therefore prefers to borrow the
+  pocket from a ligand-bound PDB entry of the same protein, and labels every row that
+  fell back to geometric detection as unvalidated.
 - **Datasets.** Both lean toward well-studied, crystallisable drug targets (30–39%
   human). Viral polyproteins (no AlphaFold DB model), proteins over 1,500 residues and
   peptide ligands are excluded. The external set's "strict apo" rule (no ligands, ions
@@ -298,9 +361,17 @@ runs: `powershell -ExecutionPolicy Bypass -File scripts\overnight.ps1`.
 
 ## Status
 
-**v0.1.2.** Done: both datasets, labels, cluster-aware CV with a leakage assertion,
+**v0.2.0.** Done: both datasets, labels, cluster-aware CV with a leakage assertion,
 pLDDT baselines, pocket-level analysis, pre-declared external validation, calibration,
-threshold sensitivity, the stress tests in Section 4, and the CLI.
+threshold sensitivity, the stress tests in Section 4, and the CLI — `flexflag check`
+for one target, `flexflag batch` for a whole list, `flexflag annotate` as a pipeline
+step ([spec](docs/SPEC_TRIAGE_AT_SCALE.md),
+[decisions](docs/triage-at-scale.md)).
+
+Scoped out of the triage work, deliberately: no compute-cost default is shipped (the
+unit cost is yours, and every cost line says so); nothing was retuned; no new file
+format was invented; and the other pre-wet-lab handoff checks are not built — only the
+output shape that admits them.
 
 Next:
 
@@ -308,8 +379,10 @@ Next:
   inconclusive. The full external set (`scripts/overnight_docking.ps1`, about 10 h)
   would roughly quadruple the primary-endpoint sample.
 - Features aimed at hinge closures (the adenylate kinase failure mode).
-- Better ligand-free pocket selection than P2Rank's top-1.
+- Better ligand-free pocket selection: both options measured so far (P2Rank top-1, and
+  the built-in detector in Section 4) lose a lot of the signal.
 - Side-chain-specific labels.
+- Further pre-flight checks under the same verdict table.
 
 ## Citations
 

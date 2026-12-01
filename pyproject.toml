@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "flexflag"
-version = "0.1.2"
+version = "0.2.0"
 description = "Cheap triage flag for proteins that change shape between apo and holo states."
 readme = "README.md"
 license = "MIT"
@@ -36,6 +36,10 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Typer declares CLI options as argument defaults; that is how the library works.
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

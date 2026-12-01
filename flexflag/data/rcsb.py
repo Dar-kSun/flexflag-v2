@@ -76,3 +76,42 @@ def entry_details(ids: list[str], batch: int = 300) -> dict[str, dict]:
                 "ligands": comps,
             }
     return out
+
+
+REF_IDS = "rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers"
+
+
+def entries_for_uniprot(uniprot: str, with_ligand: bool = True) -> list[str]:
+    """X-ray entry IDs for a UniProt accession, best resolution first. Cached per accession.
+
+    Used by the hosted path (`flexflag batch --pocket-mode ligand`) to borrow a pocket
+    definition from a real ligand-bound structure of the same protein.
+    """
+    uniprot = uniprot.upper()
+    path = CACHE_DIR / "rcsb" / f"uniprot_{uniprot}{'_holo' if with_ligand else ''}.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    nodes = [
+        _term(f"{REF_IDS}.database_accession", "exact_match", uniprot),
+        _term(f"{REF_IDS}.database_name", "exact_match", "UniProt"),
+        _term("exptl.method", "exact_match", "X-RAY DIFFRACTION"),
+    ]
+    if with_ligand:
+        nodes.append(_term("rcsb_entry_info.nonpolymer_entity_count", "greater", 0))
+    query = {
+        "query": {"type": "group", "logical_operator": "and", "nodes": nodes},
+        "return_type": "entry",
+        "request_options": {
+            "return_all_hits": True,
+            "sort": [{"sort_by": "rcsb_entry_info.resolution_combined", "direction": "asc"}],
+        },
+    }
+    resp = requests.post(SEARCH, json=query, timeout=HTTP_TIMEOUT_S)
+    if resp.status_code == 204:  # no hits
+        ids = []
+    else:
+        resp.raise_for_status()
+        ids = [r["identifier"].lower() for r in resp.json()["result_set"]]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(ids))
+    return ids

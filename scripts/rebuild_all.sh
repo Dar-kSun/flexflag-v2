@@ -25,5 +25,6 @@ run scripts/10_p2rank.py --threads 12
 run scripts/11_esm_embed.py
 run scripts/12_esm_eval.py
 run scripts/13_multipair.py --workers 24
+run scripts/15_detect.py --workers 16
 run -m pytest -q
 echo "=== all done ($(date +%T))" | tee -a "$LOG"
