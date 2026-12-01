@@ -153,7 +153,11 @@ def detect(uniprot: str, mode: str = "auto") -> Pocket:
         except NoPocket:
             if mode == "ligand":
                 raise
-    residues = geometric_pocket(alphafold.model_path(uniprot))
+    try:
+        model = alphafold.model_path(uniprot)
+    except Exception as e:  # no model, or AlphaFold DB unreachable
+        raise NoPocket(f"could not fetch the AlphaFold model for {uniprot}: {e}") from None
+    residues = geometric_pocket(model)
     return Pocket(
         residues,
         f"detected: largest buried cavity on the AlphaFold model, {len(residues)} residues "

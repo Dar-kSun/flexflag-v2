@@ -337,8 +337,12 @@ def assess(
             report = score(plddt, positions, pocket.provenance, target.key, description)
         row.report, row.pocket, row.residues_shown = report, pocket, pocket.residues
         row.checks = [_check_for(report, pocket, ensemble_bands)]
-    except (NoPocket, ValueError, LookupError) as e:
-        row.error = str(e)
+    except Exception as e:
+        # A whole screen must not be lost to one target. Expected failures (no pocket,
+        # a bad pocket, nothing in AlphaFold DB) read as themselves; anything else
+        # carries its exception type so the row says what actually went wrong.
+        expected = isinstance(e, NoPocket | ValueError | LookupError)
+        row.error = str(e) if expected else f"{type(e).__name__}: {e}"
         row.checks = [
             Check(
                 name=CHECK_NAME,

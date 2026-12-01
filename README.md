@@ -1,6 +1,7 @@
 # flexflag
 
-**Before you dock into an AlphaFold structure, check whether the pocket holds still.**
+**Runs after structure retrieval, before docking: before you dock into an AlphaFold
+structure, check whether the pocket holds still.**
 On 833 protein structures released *after* AlphaFold2's training cutoff, pockets in the
 lowest fifth by **pocket pLDDT** reshaped by more than 2 Å between empty and
 ligand-bound **14× as often** as pockets in the top fifth (24% vs 1.7%). The rule was
@@ -9,10 +10,11 @@ chance** (AUROC 0.44 vs 0.76).
 
 ![Risk of pocket change by pocket pLDDT band, discovery and external sets](results/pocket_plddt_bands.png)
 
-> **Status: v0.1.2.** Datasets, labels, cluster-aware evaluation, the pLDDT baseline
+> **Status: v0.2.0.** Datasets, labels, cluster-aware evaluation, the pLDDT baseline
 > comparison, pre-declared external validation, pre-declared stress tests and the
-> `flexflag check` CLI are done and reproducible (`bash scripts/rebuild_all.sh`). See
-> [Status](#status) for what is scoped out.
+> `flexflag check`, `flexflag batch` and `flexflag annotate` CLI are done and
+> reproducible (`bash scripts/rebuild_all.sh`). See [Status](#status) for what is
+> scoped out.
 
 ## What this answers, and why
 

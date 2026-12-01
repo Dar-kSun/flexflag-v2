@@ -335,3 +335,27 @@ def test_one_invocation_over_more_than_a_hundred_accessions(tmp_path):
     assert "120 targets" in output
     assert page.exists()
     assert page.read_text(encoding="utf-8").count("<tr>") == 121  # 120 rows + the header row
+
+
+def test_one_broken_target_does_not_lose_the_rest(tmp_path, monkeypatch):
+    """A screen of 100 targets must not be thrown away because one of them failed."""
+    import requests
+
+    import flexflag.batch as batch
+
+    real = batch.check_one
+
+    def flaky(uniprot, *a, **k):
+        if uniprot == accession(2):
+            raise requests.HTTPError("429 Client Error: Too Many Requests")
+        return real(uniprot, *a, **k)
+
+    monkeypatch.setattr(batch, "check_one", flaky)
+    rows, output = table(tmp_path, [accession(i) for i in range(5)])
+    assert len(rows) == 5
+    broken = next(r for r in rows if r["target"] == accession(2))
+    assert broken["verdict"] == "not checked"
+    assert "HTTPError" in broken["error"]  # the row says what went wrong
+    assert broken["recommended_action"]  # still has an action: supply a pocket
+    assert sum(bool(r["band"]) for r in rows) == 4  # the other four are scored
+    assert "1 could not be flagged" in output
