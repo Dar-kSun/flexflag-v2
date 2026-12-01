@@ -101,7 +101,7 @@ from, and the summary counts how many were detected rather than supplied.
 |---|---|---|
 | `auto` (default) | The ligand search, and **declines** if it fails | **Yes**, when it answers |
 | `ligand` | Same as `auto`: borrows the pocket from the best-resolution ligand-bound X-ray entry of the same protein (RCSB search by UniProt), then residues within 5 Å of the largest ligand | **Yes** — exactly the definition every published number was measured with |
-| `geometric` | Guesses: the most buried cavity on the AlphaFold model, by a LIGSITE-style grid scan. No ligand, no training, no extra tools | **Measured, and it does not work** — see below. Opt-in only, and every row it makes carries the number |
+| `geometric` | Guesses: the most buried cavity on the AlphaFold model, by a LIGSITE-style grid scan. No ligand, no training, no extra tools | **Measured, and it does not work** (0.605 external, 0.485 — chance — discovery). Opt-in only, and every row it makes carries the number |
 | `none` | Never detects a pocket | — |
 
 A supplied pocket is always preferred to any of these. If you know your pocket, pass
@@ -121,15 +121,18 @@ on both datasets using the same true pockets, labels, cluster splits and bootstr
 the P2Rank check (R6), so every ligand-free option reads side by side
 ([`results/robustness/detect.md`](../results/robustness/detect.md)):
 
-| Pocket fed to the frozen rule | AUROC, discovery | AUROC, external |
+| Pocket fed to the frozen rule | AUROC, discovery (n = 912) | AUROC, external (n = 833) |
 |---|---|---|
-| Real ligand pocket (reference) | 0.69 | 0.78 |
-| P2Rank top-1 (R6, needs Java + P2Rank) | 0.58 | 0.67 |
-| **Largest geometric cavity (built in)** | **0.46 — chance** | **0.61** |
+| Real ligand pocket (reference) | 0.693 [0.636, 0.749] | 0.762 [0.710, 0.809] |
+| P2Rank top-1 (R6, needs Java + P2Rank) | 0.577 | 0.670 |
+| **Largest geometric cavity (built in)** | **0.485 [0.423, 0.548]** | **0.605 [0.551, 0.661]** |
 
-It recovers the true pocket 36–44% of the time, and its cavities run to the
-40-residue cap where the true pockets have a median of 17 residues. On the discovery
-set the resulting verdict carries no information at all.
+The reference row reproduces R6's published 0.693 and 0.762 exactly, which is the
+check that this harness is measuring the same thing the README reports.
+
+The discovery-set interval spans 0.5, so the built-in scan is **at chance** there. It
+recovers the true pocket 36–46% of the time, and its cavities run to the 40-residue cap
+where the true pockets have a median of 17 residues.
 
 **So `auto` no longer falls back to it.** Handing someone a confident-looking band
 built on a chance-level pocket is worse than saying nothing, so the default declines
@@ -138,8 +141,8 @@ and the message names the opt-in and what it would cost:
 ```
 could not flag: no usable ligand pocket in the 15 best-resolution of 71 ligand-bound
 entries of P00519 (...). Supply the pocket residues, or a structure with a ligand in
-it. --pocket-mode geometric will guess at the pocket, but it is measured at AUROC 0.61
-against 0.78 for a real ligand pocket, so the verdict would not mean much
+it. --pocket-mode geometric will guess at the pocket, but it is measured at AUROC
+0.605 against 0.762 for a real ligand pocket, so the verdict would not mean much
 ```
 
 This matters rarely: on the 120-target example, 118 of 120 got the validated

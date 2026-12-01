@@ -16,11 +16,11 @@ Two ways, and only the first is a default:
    LIGSITE-style grid scan (Hendlich, Rippmann & Barnickel, 1997). Self-contained, no
    extra tools, and **it does not work**. Measured on both datasets by
    `scripts/15_detect.py`, on the same true pockets, labels, splits and bootstrap as
-   the P2Rank check (results/robustness/detect.md): the frozen rule over the largest
-   cavity scores AUROC 0.61 on the external set and 0.46 — chance — on the discovery
-   set, against 0.78 and 0.69 for the real ligand pocket. It finds the true pocket
-   36-44% of the time, and its cavities run to the 40-residue cap where the true
-   pockets have a median of 17.
+   the P2Rank check (results/robustness/detect.md): over 912 + 833 proteins, the
+   frozen rule on the largest cavity scores AUROC 0.605 [0.551, 0.661] on the external
+   set and 0.485 [0.423, 0.548] — chance — on the discovery set, against 0.762 and
+   0.693 for the real ligand pocket. It finds the true pocket 36-46% of the time, and
+   its cavities run to the 40-residue cap where the true pockets have a median of 17.
 
 So `mode="auto"` does the ligand search and then **declines**, rather than dressing a
 chance-level pocket as a risk band. `geometric` stays for anyone who asks for it
@@ -49,8 +49,8 @@ POCKET_MODES = ("auto", "ligand", "geometric", "none")
 # The measurement that decides the above, from results/robustness/detect.md: the frozen
 # rule over the largest geometric cavity, against the same rule over the real ligand
 # pocket, on the external set. Rebuild with `python scripts/15_detect.py`.
-GEOMETRIC_AUROC_EXTERNAL = 0.610
-GEOMETRIC_AUROC_REFERENCE = 0.782
+GEOMETRIC_AUROC_EXTERNAL = 0.605
+GEOMETRIC_AUROC_REFERENCE = 0.762
 
 # The 7 axes scanned for "protein on both sides" (LIGSITE's PSP events).
 _AXES = ((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 1), (1, 1, -1), (1, -1, 1), (-1, 1, 1))
@@ -189,8 +189,8 @@ def detect(uniprot: str, mode: str = "auto") -> Pocket:
             raise NoPocket(
                 f"{e}. Supply the pocket residues, or a structure with a ligand in it. "
                 "--pocket-mode geometric will guess at the pocket, but it is measured "
-                f"at AUROC {GEOMETRIC_AUROC_EXTERNAL:.2f} against "
-                f"{GEOMETRIC_AUROC_REFERENCE:.2f} for a real ligand pocket, so the "
+                f"at AUROC {GEOMETRIC_AUROC_EXTERNAL:.3f} against "
+                f"{GEOMETRIC_AUROC_REFERENCE:.3f} for a real ligand pocket, so the "
                 "verdict would not mean much"
             ) from None
     try:
@@ -201,7 +201,7 @@ def detect(uniprot: str, mode: str = "auto") -> Pocket:
     return Pocket(
         residues,
         f"detected: largest buried cavity on the AlphaFold model, {len(residues)} residues "
-        f"(geometric: AUROC {GEOMETRIC_AUROC_EXTERNAL:.2f} vs "
-        f"{GEOMETRIC_AUROC_REFERENCE:.2f} for a real ligand pocket -- treat as a guess)",
+        f"(geometric: AUROC {GEOMETRIC_AUROC_EXTERNAL:.3f} vs "
+        f"{GEOMETRIC_AUROC_REFERENCE:.3f} for a real ligand pocket -- treat as a guess)",
         detected=True,
     )

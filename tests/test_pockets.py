@@ -166,7 +166,7 @@ def test_auto_declines_rather_than_guessing_at_the_pocket(no_ligand_anywhere):
     assert "no ligand-bound X-ray structure" in message  # why it could not be done
     assert "Supply the pocket residues" in message  # what to do about it
     assert "--pocket-mode geometric" in message  # the opt-in, named
-    assert "0.61" in message and "0.78" in message  # and what it would cost
+    assert "0.605" in message and "0.762" in message  # and what it would cost
 
 
 def test_ligand_mode_declines_for_the_same_reason(no_ligand_anywhere):
@@ -179,7 +179,7 @@ def test_geometric_is_available_on_purpose_and_carries_its_number(no_ligand_anyw
     assert isinstance(pocket, Pocket)
     assert pocket.detected is True
     assert "geometric" in pocket.provenance
-    assert "0.61" in pocket.provenance  # the measurement travels with the row
+    assert "0.605" in pocket.provenance  # the measurement travels with the row
     assert "treat as a guess" in pocket.provenance
 
 
