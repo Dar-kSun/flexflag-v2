@@ -145,8 +145,8 @@ it. --pocket-mode geometric will guess at the pocket, but it is measured at AURO
 0.605 against 0.762 for a real ligand pocket, so the verdict would not mean much
 ```
 
-This matters rarely: on the 120-target example, 118 of 120 got the validated
-ligand-derived definition.
+This matters rarely: on the 120-target example, 119 of 120 got the validated
+ligand-derived definition and exactly one was declined.
 
 ## Pipeline integration: no new file format
 

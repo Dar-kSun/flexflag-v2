@@ -11,7 +11,7 @@ Two ways, and only the first is a default:
    protein (RCSB search by UniProt, best resolution first), then use exactly the
    pocket definition the labels use: residues within 5 Å of the largest ligand.
    This is the definition flexflag was validated with. It needs the protein to have
-   been solved with something bound, which on a 120-target sample was true for 118.
+   been solved with something bound, which on a 120-target sample was true for 119.
 2. **geometric** — the most buried cavity on the AlphaFold model itself, by a
    LIGSITE-style grid scan (Hendlich, Rippmann & Barnickel, 1997). Self-contained, no
    extra tools, and **it does not work**. Measured on both datasets by

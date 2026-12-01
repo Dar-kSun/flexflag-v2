@@ -82,23 +82,26 @@ flexflag batch P24941 Q9HWI0 ... -o report.html        # or bare accessions, not
 ```
 
 ```
-120 targets · 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) · 81 to dock as a single frame
+120 targets · 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) · 80 to dock as a single frame · 1 could not be flagged
 
 Compute: 39 ensemble runs instead of 120 ensemble runs — 81 ensemble runs less (68%);
 estimate, not a measurement: 1 ensemble run per target (the documented default;
---cost-per-ensemble / --cost-unit to change it).
+--cost-per-ensemble / --cost-unit to change it). The 1 target that could not be
+flagged is counted in both figures.
 What that buys: on the external set's band rates (n = 833), those 39 targets hold about
-8.3 of the 11.8 targets expected to reshape by more than 2 Å (70% of them).
-Pockets: 120 of 120 were detected rather than supplied. A different pocket definition
+8.3 of the 11.7 targets expected to reshape by more than 2 Å (71% of them).
+Pockets: 119 of 120 were detected rather than supplied. A different pocket definition
 gives a different verdict, so check those rows.
 flexflag flags risk. It does not predict the other conformation, and the band cut above
 is a budget policy, not part of the validated rule.
 ```
 
 That run took 120 bare accessions and no local files. Ensembles on the 39 riskiest
-rather than all 120 is **a third of the compute, still covering about 70% of the
+rather than all 120 is **a third of the compute, still covering about 71% of the
 targets the band rates expect to move** — an expectation over a list with this band
-composition, not a probability for any one target.
+composition, not a probability for any one target. One target had no usable
+ligand-bound structure, so it was declined rather than guessed at, and the run says so
+instead of quietly scoring it.
 
 The compute figure is **yours**: the default unit is one abstract "ensemble run", and
 every cost line says it is an estimate and names the unit cost it used.
@@ -108,7 +111,7 @@ the rule and its band rates do not move.
 
 Given only an accession, flexflag borrows the pocket from the best-resolution
 ligand-bound PDB entry of the same protein, which is the definition every number here
-was measured with — 118 of the 120 above. If the protein has never been solved with
+was measured with — 119 of the 120 above. If the protein has never been solved with
 anything bound, it **declines** rather than guessing: the built-in geometric cavity
 scan was measured for this work and is at chance on the discovery set (Section 4), so
 it is opt-in only and every row it produces carries that number. A pocket you supply

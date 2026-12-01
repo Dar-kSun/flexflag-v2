@@ -35,12 +35,12 @@ footer { margin-top:28px; color:var(--muted); font-size:12.5px; }
 code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; }
 </style></head><body><main>
 <h1>flexflag pre-flight</h1>
-<p class="sub">Runs after structure retrieval, before docking. flexflag 0.2.0 · 2026-12-01 01:21 UTC · check: pocket conformational change</p>
+<p class="sub">Runs after structure retrieval, before docking. flexflag 0.2.0 · 2026-12-01 07:07 UTC · check: pocket conformational change</p>
 <div class="panel">
-<p class="headline">120 targets · 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) · 81 to dock as a single frame</p>
-<p>Compute: 39 ensemble runs instead of 120 ensemble runs — 81 ensemble runs less (68%); estimate, not a measurement: 1 ensemble run per target (the documented default; --cost-per-ensemble / --cost-unit to change it).</p>
-<p>What that buys: on the external set&#x27;s band rates (n = 833), those 39 targets hold about 8.3 of the 11.8 targets expected to reshape by more than 2 Å (70% of them).</p>
-<p>Pockets: 120 of 120 were detected rather than supplied. A different pocket definition gives a different verdict, so check those rows.</p>
+<p class="headline">120 targets · 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) · 80 to dock as a single frame · 1 could not be flagged</p>
+<p>Compute: 39 ensemble runs instead of 120 ensemble runs — 81 ensemble runs less (68%); estimate, not a measurement: 1 ensemble run per target (the documented default; --cost-per-ensemble / --cost-unit to change it). The 1 target that could not be flagged is counted in both figures.</p>
+<p>What that buys: on the external set&#x27;s band rates (n = 833), those 39 targets hold about 8.3 of the 11.7 targets expected to reshape by more than 2 Å (71% of them).</p>
+<p>Pockets: 119 of 120 were detected rather than supplied. A different pocket definition gives a different verdict, so check those rows.</p>
 <p>flexflag flags risk. It does not predict the other conformation, and the band cut above is a budget policy, not part of the validated rule.</p>
 </div>
 <h2>Targets, riskiest first</h2>
@@ -71,16 +71,6 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 </tr>
 <tr>
 <td class="num">3</td>
-<td>Tyrosine-protein kinase ABL1<div class="src">P00519</div><div class="src">Tyrosine-protein kinase ABL1</div></td>
-<td>pocket conformational change</td>
-<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 73.0, band 1 of 5 (&lt; 91.8)</div></td>
-<td class="num">73.0<div class="src">63.4 whole</div></td>
-<td>40 residues, <span class="det">detected</span><div class="src">detected: largest buried cavity on the AlphaFold model, 40 residues (geometric, unvalidated)</div></td>
-<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
-<td class="act go">sample conformations before docking</td>
-</tr>
-<tr>
-<td class="num">4</td>
 <td>Serine/threonine-protein kinase PLK1<div class="src">P53350</div><div class="src">Serine/threonine-protein kinase PLK1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 74.8, band 1 of 5 (&lt; 91.8)</div></td>
@@ -90,7 +80,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">5</td>
+<td class="num">4</td>
 <td>Serine/threonine-protein kinase Nek2<div class="src">P51955</div><div class="src">Serine/threonine-protein kinase Nek2</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 84.0, band 1 of 5 (&lt; 91.8)</div></td>
@@ -100,7 +90,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">6</td>
+<td class="num">5</td>
 <td>ATP-dependent Clp protease ATP-binding subunit ClpC1<div class="src">P9WPC9</div><div class="src">ATP-dependent Clp protease ATP-binding subunit ClpC1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 85.3, band 1 of 5 (&lt; 91.8)</div></td>
@@ -110,7 +100,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">7</td>
+<td class="num">6</td>
 <td>Trehalose-6-phosphate synthase<div class="src">G4NHF4</div><div class="src">Trehalose-6-phosphate synthase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 86.5, band 1 of 5 (&lt; 91.8)</div></td>
@@ -120,7 +110,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">8</td>
+<td class="num">7</td>
 <td>MAP/microtubule affinity-regulating kinase 3<div class="src">P27448</div><div class="src">MAP/microtubule affinity-regulating kinase 3</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 87.7, band 1 of 5 (&lt; 91.8)</div></td>
@@ -130,7 +120,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">9</td>
+<td class="num">8</td>
 <td>Complement factor D<div class="src">P00746</div><div class="src">Complement factor D</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 87.9, band 1 of 5 (&lt; 91.8)</div></td>
@@ -140,7 +130,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">10</td>
+<td class="num">9</td>
 <td>T-cell-specific guanine nucleotide triphosphate-binding protein 2<div class="src">Q3T9E4</div><div class="src">T-cell-specific guanine nucleotide triphosphate-binding protein 2</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 88.6, band 1 of 5 (&lt; 91.8)</div></td>
@@ -150,7 +140,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">11</td>
+<td class="num">10</td>
 <td>Serine/threonine-protein kinase/endoribonuclease IRE1<div class="src">O75460</div><div class="src">Serine/threonine-protein kinase/endoribonuclease IRE1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.1, band 1 of 5 (&lt; 91.8)</div></td>
@@ -160,7 +150,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">12</td>
+<td class="num">11</td>
 <td>Penicillin-binding protein 3<div class="src">Q5HNZ7</div><div class="src">Penicillin-binding protein 3</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.2, band 1 of 5 (&lt; 91.8)</div></td>
@@ -170,7 +160,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">13</td>
+<td class="num">12</td>
 <td>Frizzled-8<div class="src">Q61091</div><div class="src">Frizzled-8</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.3, band 1 of 5 (&lt; 91.8)</div></td>
@@ -180,7 +170,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">14</td>
+<td class="num">13</td>
 <td>5&#x27;-AMP-activated protein kinase catalytic subunit alpha-2<div class="src">P54646</div><div class="src">5&#x27;-AMP-activated protein kinase catalytic subunit alpha-2</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.8, band 1 of 5 (&lt; 91.8)</div></td>
@@ -190,7 +180,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">15</td>
+<td class="num">14</td>
 <td>Biotin carboxylase<div class="src">P24182</div><div class="src">Biotin carboxylase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 89.8, band 1 of 5 (&lt; 91.8)</div></td>
@@ -200,7 +190,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">16</td>
+<td class="num">15</td>
 <td>Sortase<div class="src">Q99ZN4</div><div class="src">Sortase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 90.2, band 1 of 5 (&lt; 91.8)</div></td>
@@ -210,12 +200,22 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act go">sample conformations before docking</td>
 </tr>
 <tr>
-<td class="num">17</td>
+<td class="num">16</td>
 <td>Alpha-2,3/2,6-sialyltransferase/sialidase<div class="src">Q15KI8</div><div class="src">Alpha-2,3/2,6-sialyltransferase/sialidase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 90.3, band 1 of 5 (&lt; 91.8)</div></td>
 <td class="num">90.3<div class="src">92.8 whole</div></td>
 <td>17 residues, <span class="det">detected</span><div class="src">detected: FN5 in 3s44 chain A</div></td>
+<td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
+<td class="act go">sample conformations before docking</td>
+</tr>
+<tr>
+<td class="num">17</td>
+<td>Tyrosine-protein kinase ABL1<div class="src">P00519</div><div class="src">Tyrosine-protein kinase ABL1</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag b1">HIGHEST</span><div class="src">pocket pLDDT 90.5, band 1 of 5 (&lt; 91.8)</div></td>
+<td class="num">90.5<div class="src">63.4 whole</div></td>
+<td>30 residues, <span class="det">detected</span><div class="src">detected: 66K in 5hu9 chain A</div></td>
 <td class="src">24% of 140 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (21% of 183 in the discovery set)</td>
 <td class="act go">sample conformations before docking</td>
 </tr>
@@ -521,16 +521,6 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 </tr>
 <tr>
 <td class="num">48</td>
-<td>Chalcone synthase 1<div class="src">A2ZEX7</div><div class="src">Chalcone synthase 1</div></td>
-<td>pocket conformational change</td>
-<td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.7, band 3 of 5 (94.6–96.4)</div></td>
-<td class="num">95.7<div class="src">96.6 whole</div></td>
-<td>40 residues, <span class="det">detected</span><div class="src">detected: largest buried cavity on the AlphaFold model, 40 residues (geometric, unvalidated)</div></td>
-<td class="src">9% of 167 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (10% of 182 in the discovery set)</td>
-<td class="act no">dock the single frame; ensemble only if this target is a priority</td>
-</tr>
-<tr>
-<td class="num">49</td>
 <td>Nucleoside deoxyribosyltransferase<div class="src">Q9R5V5</div><div class="src">Nucleoside deoxyribosyltransferase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.8, band 3 of 5 (94.6–96.4)</div></td>
@@ -540,7 +530,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">50</td>
+<td class="num">49</td>
 <td>Metallo-beta-lactamase type 2<div class="src">C7C422</div><div class="src">Metallo-beta-lactamase type 2</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 95.9, band 3 of 5 (94.6–96.4)</div></td>
@@ -550,7 +540,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">51</td>
+<td class="num">50</td>
 <td>Bromodomain-containing protein 2<div class="src">P25440</div><div class="src">Bromodomain-containing protein 2</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.0, band 3 of 5 (94.6–96.4)</div></td>
@@ -560,7 +550,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">52</td>
+<td class="num">51</td>
 <td>Pyrimidine/purine nucleotide 5&#x27;-monophosphate nucleosidase<div class="src">P0ADR8</div><div class="src">Pyrimidine/purine nucleotide 5&#x27;-monophosphate nucleosidase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.0, band 3 of 5 (94.6–96.4)</div></td>
@@ -570,7 +560,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">53</td>
+<td class="num">52</td>
 <td>3-dehydroquinate dehydratase<div class="src">P24670</div><div class="src">3-dehydroquinate dehydratase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.1, band 3 of 5 (94.6–96.4)</div></td>
@@ -580,7 +570,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">54</td>
+<td class="num">53</td>
 <td>Corrinoid adenosyltransferase<div class="src">P9WP99</div><div class="src">Corrinoid adenosyltransferase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.1, band 3 of 5 (94.6–96.4)</div></td>
@@ -590,7 +580,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">55</td>
+<td class="num">54</td>
 <td>Peptidoglycan D,D-transpeptidase FtsI<div class="src">P0AD68</div><div class="src">Peptidoglycan D,D-transpeptidase FtsI</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.2, band 3 of 5 (94.6–96.4)</div></td>
@@ -600,7 +590,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">56</td>
+<td class="num">55</td>
 <td>Ketol-acid reductoisomerase (NADP(+))<div class="src">Q04M32</div><div class="src">Ketol-acid reductoisomerase (NADP(+))</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.2, band 3 of 5 (94.6–96.4)</div></td>
@@ -610,7 +600,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">57</td>
+<td class="num">56</td>
 <td>Peptidoglycan D,D-transpeptidase FtsI<div class="src">G3XD46</div><div class="src">Peptidoglycan D,D-transpeptidase FtsI</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.2, band 3 of 5 (94.6–96.4)</div></td>
@@ -620,7 +610,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">58</td>
+<td class="num">57</td>
 <td>ATP-dependent Clp protease proteolytic subunit<div class="src">Q9JZ38</div><div class="src">ATP-dependent Clp protease proteolytic subunit</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.3, band 3 of 5 (94.6–96.4)</div></td>
@@ -630,7 +620,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">59</td>
+<td class="num">58</td>
 <td>3-oxoacyl-[acyl-carrier-protein] reductase<div class="src">V5VHN7</div><div class="src">3-oxoacyl-[acyl-carrier-protein] reductase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.3, band 3 of 5 (94.6–96.4)</div></td>
@@ -640,7 +630,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">60</td>
+<td class="num">59</td>
 <td>6-dimethylallyltryptophan synthase<div class="src">D6RT90</div><div class="src">6-dimethylallyltryptophan synthase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.4, band 3 of 5 (94.6–96.4)</div></td>
@@ -650,7 +640,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">61</td>
+<td class="num">60</td>
 <td>Bisphosphoglycerate mutase<div class="src">P07738</div><div class="src">Bisphosphoglycerate mutase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.4, band 3 of 5 (94.6–96.4)</div></td>
@@ -660,7 +650,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">62</td>
+<td class="num">61</td>
 <td>Serine protease 1<div class="src">P00760</div><div class="src">Serine protease 1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b3">MODERATE</span><div class="src">pocket pLDDT 96.4, band 3 of 5 (94.6–96.4)</div></td>
@@ -670,7 +660,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame; ensemble only if this target is a priority</td>
 </tr>
 <tr>
-<td class="num">63</td>
+<td class="num">62</td>
 <td>Chitinase<div class="src">Q8I6X8</div><div class="src">Chitinase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.5, band 4 of 5 (96.4–97.9)</div></td>
@@ -680,7 +670,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">64</td>
+<td class="num">63</td>
 <td>Uncharacterized protein<div class="src">A0A1L9TCT0</div><div class="src">Uncharacterized protein</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.5, band 4 of 5 (96.4–97.9)</div></td>
@@ -690,7 +680,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">65</td>
+<td class="num">64</td>
 <td>Casein kinase II subunit alpha-1<div class="src">Q08467</div><div class="src">Casein kinase II subunit alpha-1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.5, band 4 of 5 (96.4–97.9)</div></td>
@@ -700,7 +690,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">66</td>
+<td class="num">65</td>
 <td>Tryparedoxin<div class="src">O77404</div><div class="src">Tryparedoxin</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.5, band 4 of 5 (96.4–97.9)</div></td>
@@ -710,7 +700,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">67</td>
+<td class="num">66</td>
 <td>ATP-dependent Clp protease proteolytic subunit<div class="src">P0A6G7</div><div class="src">ATP-dependent Clp protease proteolytic subunit</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.6, band 4 of 5 (96.4–97.9)</div></td>
@@ -720,7 +710,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">68</td>
+<td class="num">67</td>
 <td>Trans-O-hydroxybenzylidenepyruvate hydratase-aldolase<div class="src">Q51947</div><div class="src">Trans-O-hydroxybenzylidenepyruvate hydratase-aldolase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.7, band 4 of 5 (96.4–97.9)</div></td>
@@ -730,7 +720,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">69</td>
+<td class="num">68</td>
 <td>cysteine-S-conjugate beta-lyase<div class="src">A0A9X7GT53</div><div class="src">cysteine-S-conjugate beta-lyase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.8, band 4 of 5 (96.4–97.9)</div></td>
@@ -740,7 +730,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">70</td>
+<td class="num">69</td>
 <td>Avidin<div class="src">P02701</div><div class="src">Avidin</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.8, band 4 of 5 (96.4–97.9)</div></td>
@@ -750,7 +740,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">71</td>
+<td class="num">70</td>
 <td>Geranyl diphosphate phosphohydrolase<div class="src">M4I1C6</div><div class="src">Geranyl diphosphate phosphohydrolase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.9, band 4 of 5 (96.4–97.9)</div></td>
@@ -760,7 +750,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">72</td>
+<td class="num">71</td>
 <td>Inositol-tetrakisphosphate 1-kinase<div class="src">Q13572</div><div class="src">Inositol-tetrakisphosphate 1-kinase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.9, band 4 of 5 (96.4–97.9)</div></td>
@@ -770,7 +760,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">73</td>
+<td class="num">72</td>
 <td>Chloride intracellular channel protein 1<div class="src">O00299</div><div class="src">Chloride intracellular channel protein 1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.9, band 4 of 5 (96.4–97.9)</div></td>
@@ -780,7 +770,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">74</td>
+<td class="num">73</td>
 <td>Methylated-DNA--protein-cysteine methyltransferase<div class="src">Q973C7</div><div class="src">Methylated-DNA--protein-cysteine methyltransferase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 96.9, band 4 of 5 (96.4–97.9)</div></td>
@@ -790,7 +780,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">75</td>
+<td class="num">74</td>
 <td>PLP-dependent aminotransferase MppQ<div class="src">Q643B9</div><div class="src">PLP-dependent aminotransferase MppQ</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.0, band 4 of 5 (96.4–97.9)</div></td>
@@ -800,7 +790,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">76</td>
+<td class="num">75</td>
 <td>6-dehydroglucose reductase<div class="src">A9CEY6</div><div class="src">6-dehydroglucose reductase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.0, band 4 of 5 (96.4–97.9)</div></td>
@@ -810,7 +800,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">77</td>
+<td class="num">76</td>
 <td>Deoxyribose-phosphate aldolase<div class="src">P0A6L0</div><div class="src">Deoxyribose-phosphate aldolase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.1, band 4 of 5 (96.4–97.9)</div></td>
@@ -820,7 +810,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">78</td>
+<td class="num">77</td>
 <td>Uncharacterized hydrolase SAOUHSC_02900<div class="src">Q2FV39</div><div class="src">Uncharacterized hydrolase SAOUHSC_02900</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.2, band 4 of 5 (96.4–97.9)</div></td>
@@ -830,7 +820,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">79</td>
+<td class="num">78</td>
 <td>dCTP deaminase<div class="src">Q8X251</div><div class="src">dCTP deaminase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.2, band 4 of 5 (96.4–97.9)</div></td>
@@ -840,7 +830,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">80</td>
+<td class="num">79</td>
 <td>Ketohexokinase<div class="src">P97328</div><div class="src">Ketohexokinase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.3, band 4 of 5 (96.4–97.9)</div></td>
@@ -850,7 +840,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">81</td>
+<td class="num">80</td>
 <td>DNA damage-binding protein 1<div class="src">Q16531</div><div class="src">DNA damage-binding protein 1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.3, band 4 of 5 (96.4–97.9)</div></td>
@@ -860,7 +850,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">82</td>
+<td class="num">81</td>
 <td>Beta-hydroxyacid dehydrogenase, 3-hydroxyisobutyrate dehydrogenase<div class="src">E2PUR9</div><div class="src">Beta-hydroxyacid dehydrogenase, 3-hydroxyisobutyrate dehydrogenase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.3, band 4 of 5 (96.4–97.9)</div></td>
@@ -870,7 +860,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">83</td>
+<td class="num">82</td>
 <td>Programmed cell death 1 ligand 1<div class="src">Q9NZQ7</div><div class="src">Programmed cell death 1 ligand 1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.4, band 4 of 5 (96.4–97.9)</div></td>
@@ -880,7 +870,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">84</td>
+<td class="num">83</td>
 <td>O-acetylhomoserine/O-acetylserine sulfhydrylase<div class="src">E4QC33</div><div class="src">O-acetylhomoserine/O-acetylserine sulfhydrylase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.4, band 4 of 5 (96.4–97.9)</div></td>
@@ -890,7 +880,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">85</td>
+<td class="num">84</td>
 <td>Glutathione S-transferase E14<div class="src">Q7JYX0</div><div class="src">Glutathione S-transferase E14</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.4, band 4 of 5 (96.4–97.9)</div></td>
@@ -900,7 +890,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">86</td>
+<td class="num">85</td>
 <td>ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1<div class="src">P28907</div><div class="src">ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.4, band 4 of 5 (96.4–97.9)</div></td>
@@ -910,7 +900,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">87</td>
+<td class="num">86</td>
 <td>Tetanus toxin<div class="src">P04958</div><div class="src">Tetanus toxin</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
@@ -920,7 +910,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">88</td>
+<td class="num">87</td>
 <td>Periplasmic substrate-binding transport protein<div class="src">A0A085U4N5</div><div class="src">Periplasmic substrate-binding transport protein</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
@@ -930,7 +920,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">89</td>
+<td class="num">88</td>
 <td>Acetyl-CoA C-acyltransferase<div class="src">A0A915Q9D3</div><div class="src">Acetyl-CoA C-acyltransferase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
@@ -940,7 +930,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">90</td>
+<td class="num">89</td>
 <td>S-adenosylmethionine synthase<div class="src">Q58605</div><div class="src">S-adenosylmethionine synthase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
@@ -950,7 +940,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">91</td>
+<td class="num">90</td>
 <td>Sigma non-opioid intracellular receptor 1<div class="src">Q6DCU6</div><div class="src">Sigma non-opioid intracellular receptor 1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.5, band 4 of 5 (96.4–97.9)</div></td>
@@ -960,7 +950,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">92</td>
+<td class="num">91</td>
 <td>S-norcoclaurine synthase<div class="src">Q67A25</div><div class="src">S-norcoclaurine synthase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.6, band 4 of 5 (96.4–97.9)</div></td>
@@ -970,7 +960,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">93</td>
+<td class="num">92</td>
 <td>Hydroxylase<div class="src">O05773</div><div class="src">Hydroxylase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.6, band 4 of 5 (96.4–97.9)</div></td>
@@ -980,7 +970,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">94</td>
+<td class="num">93</td>
 <td>Protein arginine N-methyltransferase 6<div class="src">Q6NZB1</div><div class="src">Protein arginine N-methyltransferase 6</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.6, band 4 of 5 (96.4–97.9)</div></td>
@@ -990,7 +980,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">95</td>
+<td class="num">94</td>
 <td>Endoplasmic reticulum chaperone BiP<div class="src">P11021</div><div class="src">Endoplasmic reticulum chaperone BiP</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.7, band 4 of 5 (96.4–97.9)</div></td>
@@ -1000,7 +990,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">96</td>
+<td class="num">95</td>
 <td>Cathepsin K<div class="src">P43235</div><div class="src">Cathepsin K</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.7, band 4 of 5 (96.4–97.9)</div></td>
@@ -1010,7 +1000,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">97</td>
+<td class="num">96</td>
 <td>Lysozyme C<div class="src">P00698</div><div class="src">Lysozyme C</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.7, band 4 of 5 (96.4–97.9)</div></td>
@@ -1020,7 +1010,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">98</td>
+<td class="num">97</td>
 <td>Farnesyl pyrophosphate synthase<div class="src">Q86C09</div><div class="src">Farnesyl pyrophosphate synthase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.7, band 4 of 5 (96.4–97.9)</div></td>
@@ -1030,7 +1020,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">99</td>
+<td class="num">98</td>
 <td>Choline O-acetyltransferase<div class="src">P28329</div><div class="src">Choline O-acetyltransferase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.9, band 4 of 5 (96.4–97.9)</div></td>
@@ -1040,7 +1030,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">100</td>
+<td class="num">99</td>
 <td>Formate dehydrogenase<div class="src">A0A0A1EQY0</div><div class="src">Formate dehydrogenase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.9, band 4 of 5 (96.4–97.9)</div></td>
@@ -1050,7 +1040,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">101</td>
+<td class="num">100</td>
 <td>Beta-lactamase<div class="src">Q8RLA6</div><div class="src">Beta-lactamase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b4">LOW</span><div class="src">pocket pLDDT 97.9, band 4 of 5 (96.4–97.9)</div></td>
@@ -1060,7 +1050,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">102</td>
+<td class="num">101</td>
 <td>4-hydroxy-tetrahydrodipicolinate synthase<div class="src">A0A0F4VK59</div><div class="src">4-hydroxy-tetrahydrodipicolinate synthase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.0, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1070,7 +1060,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">103</td>
+<td class="num">102</td>
 <td>Peptidyl-prolyl cis-trans isomerase A<div class="src">P62937</div><div class="src">Peptidyl-prolyl cis-trans isomerase A</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.1, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1080,7 +1070,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">104</td>
+<td class="num">103</td>
 <td>Glutathione S-transferase P 1<div class="src">P19157</div><div class="src">Glutathione S-transferase P 1</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.2, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1090,7 +1080,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">105</td>
+<td class="num">104</td>
 <td>Lectin OAA<div class="src">P84330</div><div class="src">Lectin OAA</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.3, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1100,7 +1090,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">106</td>
+<td class="num">105</td>
 <td>Concanavalin-Br<div class="src">P55915</div><div class="src">Concanavalin-Br</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.3, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1110,7 +1100,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">107</td>
+<td class="num">106</td>
 <td>4-hydroxybenzaldehyde dehydrogenase (NADP(+))<div class="src">Q59702</div><div class="src">4-hydroxybenzaldehyde dehydrogenase (NADP(+))</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.3, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1120,7 +1110,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">108</td>
+<td class="num">107</td>
 <td>Phenazine biosynthesis protein A/B<div class="src">Q396C9</div><div class="src">Phenazine biosynthesis protein A/B</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.4, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1130,7 +1120,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">109</td>
+<td class="num">108</td>
 <td>Acetylcholinesterase<div class="src">P04058</div><div class="src">Acetylcholinesterase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.4, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1140,7 +1130,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">110</td>
+<td class="num">109</td>
 <td>Clan CA, family C40, NlpC/P60 superfamily cysteine peptidase<div class="src">A2FQ38</div><div class="src">Clan CA, family C40, NlpC/P60 superfamily cysteine peptidase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.4, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1150,7 +1140,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">111</td>
+<td class="num">110</td>
 <td>Macrophage migration inhibitory factor<div class="src">P14174</div><div class="src">Macrophage migration inhibitory factor</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.4, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1160,7 +1150,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">112</td>
+<td class="num">111</td>
 <td>Carbonic anhydrase 2<div class="src">P00918</div><div class="src">Carbonic anhydrase 2</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.5, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1170,7 +1160,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">113</td>
+<td class="num">112</td>
 <td>Beta-glucuronidase<div class="src">D2Q7B1</div><div class="src">Beta-glucuronidase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.6, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1180,7 +1170,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">114</td>
+<td class="num">113</td>
 <td>Beta-lactamase<div class="src">Q6ZXB6</div><div class="src">Beta-lactamase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.7, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1190,7 +1180,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">115</td>
+<td class="num">114</td>
 <td>Beta-lactamase<div class="src">A0A0H3KN52</div><div class="src">Beta-lactamase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.7, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1200,7 +1190,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">116</td>
+<td class="num">115</td>
 <td>Beta-lactamase<div class="src">C8CP57</div><div class="src">Beta-lactamase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.7, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1210,7 +1200,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">117</td>
+<td class="num">116</td>
 <td>Beta-glucosidase<div class="src">A0A2I4PGZ0</div><div class="src">Beta-glucosidase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.8, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1220,7 +1210,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">118</td>
+<td class="num">117</td>
 <td>Beta-galactosidase III<div class="src">Q93GI5</div><div class="src">Beta-galactosidase III</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.8, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1230,7 +1220,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">119</td>
+<td class="num">118</td>
 <td>Asl1-like glycosyl hydrolase catalytic domain-containing protein<div class="src">A0A179UGT5</div><div class="src">Asl1-like glycosyl hydrolase catalytic domain-containing protein</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.8, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1240,7 +1230,7 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td class="act no">dock the single frame</td>
 </tr>
 <tr>
-<td class="num">120</td>
+<td class="num">119</td>
 <td>Endo-1,4-beta-xylanase<div class="src">P23360</div><div class="src">Endo-1,4-beta-xylanase</div></td>
 <td>pocket conformational change</td>
 <td><span class="tag b5">LOWEST</span><div class="src">pocket pLDDT 98.9, band 5 of 5 (&gt; 97.9)</div></td>
@@ -1248,6 +1238,16 @@ code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-si
 <td>7 residues, <span class="det">detected</span><div class="src">detected: 6NT in 7k4z chain A</div></td>
 <td class="src">2% of 172 unseen PDB-2019+ pockets in this band reshaped by more than 2 Å (3% of 183 in the discovery set)</td>
 <td class="act no">dock the single frame</td>
+</tr>
+<tr>
+<td class="num">120</td>
+<td>Chalcone synthase 1<div class="src">A2ZEX7</div></td>
+<td>pocket conformational change</td>
+<td><span class="tag bx">not checked</span><div class="src">no usable ligand pocket in the 7 best-resolution of 7 ligand-bound entries of A2ZEX7 (9uu9: no chain in 9uu9 matches A2ZEX7 (best sequence match 81%); is this the right PDB entry?). Supply the pocket residues, or a structure with a ligand in it. --pocket-mode geometric will guess at the pocket, but it is measured at AUROC 0.605 against 0.762 for a real ligand pocket, so the verdict would not mean much</div></td>
+<td class="num">—</td>
+<td>—</td>
+<td class="src">—</td>
+<td class="act na">cannot flag — supply a pocket</td>
 </tr>
 </tbody></table>
 <h2>What this is, and what it is not</h2>
