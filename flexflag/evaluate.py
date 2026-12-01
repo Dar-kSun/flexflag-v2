@@ -19,6 +19,52 @@ N_BOOT = 1000
 N_SPLITS = 5
 SEED = 0
 
+# Marks a dataset row dropped because a download failed, not because the protein failed
+# a documented criterion. See `refuse_on_network_drops`.
+NETWORK_DROP = "error: "
+
+
+def refuse_on_network_drops(dropped, name: str, allow: bool = False) -> None:
+    """Stop a dataset build that lost proteins to the network rather than to a filter.
+
+    The build scripts record every exclusion in dropped.csv with a reason, and a failed
+    download used to land there beside the scientific criteria. That made a
+    rate-limited run look successful: it wrote a smaller dataset, every later step
+    re-fitted on it, and 07_export_rule.py quietly overwrote the published rule. One
+    throttled rebuild kept 563 of 916 discovery pairs and produced a rule of
+    sigmoid(4.341 - 0.0698 * pocket pLDDT) against the published
+    sigmoid(6.821 - 0.0957 * pocket pLDDT), with no error raised anywhere.
+
+    A dataset is either complete or it is not a dataset, so this raises instead. Pass
+    `--allow-network-drops` to accept a partial build, knowing the numbers will differ.
+    """
+    reasons = [str(d.get("reason", "")) for d in dropped]
+    failures = [r for r in reasons if r.startswith(NETWORK_DROP)]
+    if not failures:
+        return
+    if allow:
+        print(
+            f"WARNING: {len(failures)} {name} proteins were dropped because a download "
+            "failed. This dataset is partial and its numbers will not match the "
+            "published ones.",
+            flush=True,
+        )
+        return
+    counts: dict[str, int] = {}
+    for reason in failures:
+        counts[reason[:80]] = counts.get(reason[:80], 0) + 1
+    worst = sorted(counts.items(), key=lambda kv: -kv[1])[:3]
+    lines = [
+        f"refusing to write a partial {name} dataset: {len(failures)} of {len(dropped)} "
+        "exclusions are download failures, not filter criteria.",
+        *(f"  {n} x {r}" for r, n in worst),
+        "Every later step would re-fit on the smaller set and overwrite the published "
+        "rule. Re-run with fewer --workers (HTTP 429 is the usual cause; downloads "
+        "already made are cached, so a re-run resumes), or pass --allow-network-drops "
+        "to accept a partial build on purpose.",
+    ]
+    raise SystemExit("\n".join(lines))
+
 
 def features_table(ds: pd.DataFrame, path=RESULTS / "features.csv") -> pd.DataFrame:
     """Whole-protein features per protein, cached at `path`."""

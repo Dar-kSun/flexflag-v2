@@ -16,6 +16,7 @@ import pandas as pd
 from flexflag.config import ROOT
 from flexflag.data.apoholo import load_pairs, sifts_chain_map
 from flexflag.dataset import label_protein
+from flexflag.evaluate import refuse_on_network_drops
 
 RESULTS = ROOT / "results"
 
@@ -56,6 +57,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--limit", type=int, help="only the first N proteins (for testing)")
+    ap.add_argument(
+        "--allow-network-drops",
+        action="store_true",
+        help="write the dataset even if downloads failed; its numbers will not match",
+    )
     args = ap.parse_args()
 
     t0 = time.perf_counter()
@@ -90,6 +96,7 @@ def main() -> None:
                     flush=True,
                 )
 
+    refuse_on_network_drops(dropped, "discovery", args.allow_network_drops)
     RESULTS.mkdir(exist_ok=True)
     pd.DataFrame(rows).sort_values("uniprot").to_csv(RESULTS / "dataset.csv", index=False)
     dropped = pd.DataFrame(dropped)

@@ -19,6 +19,7 @@ from flexflag.data.apoholo import SIFTS_TSV
 from flexflag.data.cache import fetch
 from flexflag.data.rcsb import entry_details, search_entries
 from flexflag.dataset import MAX_CANDIDATES, label_protein
+from flexflag.evaluate import refuse_on_network_drops
 from flexflag.labels import NOT_LIGANDS
 
 OUT = ROOT / "results" / "external"
@@ -123,6 +124,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=24)
     ap.add_argument("--dry-run", action="store_true", help="print counts, download nothing")
+    ap.add_argument(
+        "--allow-network-drops",
+        action="store_true",
+        help="write the dataset even if downloads failed; its numbers will not match",
+    )
     args = ap.parse_args()
 
     t0 = time.perf_counter()
@@ -149,6 +155,7 @@ def main() -> None:
                 print(f"{i}/{len(groups)} proteins, {len(rows)} labelled, "
                       f"{time.perf_counter() - t0:.0f}s", flush=True)  # fmt: skip
 
+    refuse_on_network_drops(dropped, "external", args.allow_network_drops)
     OUT.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).sort_values("uniprot").to_csv(OUT / "dataset.csv", index=False)
     dropped = pd.DataFrame(dropped)

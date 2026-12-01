@@ -15,10 +15,11 @@ labels, so the two ligand-free modes can be read side by side:
 * how often the detector's cavity recovers the real ligand pocket, and
 * what the frozen pocket-pLDDT rule scores when fed the detected pocket instead.
 
-Nothing is tuned here and nothing is refitted. The true pockets come from the cached
-results/robustness/pockets.json (AlphaFold residue numbers of each 5 A pocket, written
-by scripts/08_robustness.py), so no PDB entries are downloaded; the AlphaFold models
-are. Writes results/robustness/detect.{csv,md}.
+Nothing is tuned here and nothing is refitted. The true pockets are read from
+results/robustness/pockets.json when it exists (AlphaFold residue numbers of each 5 A
+pocket), which saves downloading any PDB entry; otherwise they are computed from the
+apo-holo pair exactly as scripts/10_p2rank.py computes them. Writes
+results/robustness/detect.{csv,md}.
 """
 
 import argparse
@@ -30,12 +31,29 @@ import pandas as pd
 
 from flexflag.config import LARGE_CHANGE_A, ROOT
 from flexflag.data import alphafold
+from flexflag.data.apoholo import structure_path
 from flexflag.evaluate import RESULTS, SEED
+from flexflag.labels import align_indices, one_letter, protein_residues, read_model, site_rmsd
 from flexflag.pockets import geometric_pocket
 
 OUT = RESULTS / "robustness"
 POCKETS = OUT / "pockets.json"
 MIN_COVERAGE = 0.5  # the same "recovered" bar R6 uses
+
+
+def true_pocket(row) -> set[int]:
+    """The 5 A ligand pocket on AlphaFold residue numbers. Same code path as R6.
+
+    Only reached when pockets.json has no entry for this protein, because it needs the
+    apo and holo entries themselves.
+    """
+    lab = site_rmsd(
+        structure_path(row.holo_id), [row.holo_chain], structure_path(row.apo_id), [row.apo_chain]
+    )
+    holo_res = protein_residues(read_model(structure_path(row.holo_id)).find_chain(row.holo_chain))
+    af_res = protein_residues(read_model(alphafold.model_path(row.uniprot))[0])
+    to_af = align_indices(one_letter(holo_res), one_letter(af_res))
+    return {af_res[to_af[i]].seqid.num for i in lab.site_indices if i in to_af}
 
 
 def _robustness():
@@ -52,7 +70,9 @@ def main() -> None:
     ap.add_argument("--top-k", type=int, default=3, help="cavities ranked by volume to try")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    truth_all = json.loads(POCKETS.read_text(encoding="utf-8"))
+    truth_all = json.loads(POCKETS.read_text(encoding="utf-8")) if POCKETS.exists() else {}
+    if not truth_all:
+        print(f"{POCKETS.name} not found; computing true pockets from the apo-holo pairs")
     sets = {
         "apobind": (RESULTS / "dataset.csv", RESULTS / "clusters.csv"),
         "external": (RESULTS / "external" / "dataset.csv", RESULTS / "external" / "clusters.csv"),
@@ -60,10 +80,16 @@ def main() -> None:
     top_k = args.top_k
 
     def per_protein(name: str, row) -> dict:
+        out = {"uniprot": row.uniprot, "site_rmsd": row.site_rmsd}
         truth = set(truth_all.get(f"{name}|{row.uniprot}", []))
-        out = {"uniprot": row.uniprot, "site_rmsd": row.site_rmsd, "n_true": len(truth)}
         if not truth:
-            return {**out, "error": "no cached true pocket"}
+            try:
+                truth = true_pocket(row)
+            except Exception as e:
+                return {**out, "n_true": 0, "error": f"true pocket: {type(e).__name__}: {e}"[:120]}
+        out["n_true"] = len(truth)
+        if len(truth) < 3:
+            return {**out, "error": "fewer than 3 true pocket residues"}
         try:
             model = alphafold.model_path(row.uniprot)
             plddt = alphafold.plddt(row.uniprot)

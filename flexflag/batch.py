@@ -493,11 +493,12 @@ def _compute_line(bud: Budget) -> str:
             f"cut spares nothing on this list; {bud.assumption}."
         )
     unflagged = f"{bud.total(bud.saving)} less ({bud.saving_fraction:.0%})"
-    note = (
-        f" The {bud.n_failed} target(s) that could not be flagged are counted in both figures."
-        if bud.n_failed
-        else ""
-    )
+    if bud.n_failed == 1:
+        note = " The 1 target that could not be flagged is counted in both figures."
+    elif bud.n_failed:
+        note = f" The {bud.n_failed} targets that could not be flagged are counted in both figures."
+    else:
+        note = ""
     return (
         f"Compute: {bud.total(bud.cost_flagged)} instead of {bud.total(bud.cost_all)} — "
         f"{unflagged}; {bud.assumption}.{note}"

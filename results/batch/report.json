@@ -3,7 +3,7 @@
     "tool": "flexflag",
     "version": "0.2.0",
     "position": "Runs after structure retrieval, before docking.",
-    "generated_utc": "2026-12-01 01:21 UTC",
+    "generated_utc": "2026-12-01 07:07 UTC",
     "label": "P(binding-site C-alpha RMSD > 2 A between apo and holo) from the mean AlphaFold pLDDT over the pocket residues. Fit on APObind; validated on PDB-2019+.",
     "threshold_A": 2.0,
     "rule_frozen": true,
@@ -22,11 +22,11 @@
     ]
   },
   "summary": [
-    "120 targets \u00b7 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) \u00b7 81 to dock as a single frame",
+    "120 targets \u00b7 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) \u00b7 80 to dock as a single frame \u00b7 1 could not be flagged",
     "",
-    "Compute: 39 ensemble runs instead of 120 ensemble runs \u2014 81 ensemble runs less (68%); estimate, not a measurement: 1 ensemble run per target (the documented default; --cost-per-ensemble / --cost-unit to change it).",
-    "What that buys: on the external set's band rates (n = 833), those 39 targets hold about 8.3 of the 11.8 targets expected to reshape by more than 2 \u00c5 (70% of them).",
-    "Pockets: 120 of 120 were detected rather than supplied. A different pocket definition gives a different verdict, so check those rows.",
+    "Compute: 39 ensemble runs instead of 120 ensemble runs \u2014 81 ensemble runs less (68%); estimate, not a measurement: 1 ensemble run per target (the documented default; --cost-per-ensemble / --cost-unit to change it). The 1 target that could not be flagged is counted in both figures.",
+    "What that buys: on the external set's band rates (n = 833), those 39 targets hold about 8.3 of the 11.7 targets expected to reshape by more than 2 \u00c5 (71% of them).",
+    "Pockets: 119 of 120 were detected rather than supplied. A different pocket definition gives a different verdict, so check those rows.",
     "flexflag flags risk. It does not predict the other conformation, and the band cut above is a budget policy, not part of the validated rule."
   ],
   "targets": [
@@ -95,69 +95,6 @@
     },
     {
       "rank": 3,
-      "target": "Tyrosine-protein kinase ABL1",
-      "uniprot": "P00519",
-      "structure": "",
-      "check": "pocket conformational change",
-      "verdict": "HIGHEST",
-      "band": 1,
-      "band_range": "< 91.8",
-      "pocket_plddt": 73.0,
-      "protein_plddt": 63.4,
-      "n_pocket_residues": 40,
-      "pocket_source": "detected: largest buried cavity on the AlphaFold model, 40 residues (geometric, unvalidated)",
-      "pocket_detected": "true",
-      "band_rate_external": 0.236,
-      "band_rate_discovery": 0.213,
-      "smoothed_estimate": 0.46,
-      "recommended_action": "sample conformations before docking",
-      "flagged_for_ensemble": "true",
-      "error": "",
-      "pocket_residues": [
-        5,
-        10,
-        61,
-        73,
-        74,
-        87,
-        95,
-        96,
-        125,
-        143,
-        180,
-        221,
-        225,
-        230,
-        232,
-        329,
-        340,
-        373,
-        419,
-        438,
-        462,
-        501,
-        729,
-        732,
-        733,
-        737,
-        738,
-        819,
-        994,
-        1006,
-        1019,
-        1021,
-        1061,
-        1064,
-        1068,
-        1077,
-        1078,
-        1084,
-        1100,
-        1109
-      ]
-    },
-    {
-      "rank": 4,
       "target": "Serine/threonine-protein kinase PLK1",
       "uniprot": "P53350",
       "structure": "",
@@ -184,7 +121,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 4,
       "target": "Serine/threonine-protein kinase Nek2",
       "uniprot": "P51955",
       "structure": "",
@@ -226,7 +163,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "target": "ATP-dependent Clp protease ATP-binding subunit ClpC1",
       "uniprot": "P9WPC9",
       "structure": "",
@@ -262,7 +199,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "target": "Trehalose-6-phosphate synthase",
       "uniprot": "G4NHF4",
       "structure": "",
@@ -308,7 +245,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "target": "MAP/microtubule affinity-regulating kinase 3",
       "uniprot": "P27448",
       "structure": "",
@@ -351,7 +288,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "target": "Complement factor D",
       "uniprot": "P00746",
       "structure": "",
@@ -396,7 +333,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "target": "T-cell-specific guanine nucleotide triphosphate-binding protein 2",
       "uniprot": "Q3T9E4",
       "structure": "",
@@ -438,7 +375,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "target": "Serine/threonine-protein kinase/endoribonuclease IRE1",
       "uniprot": "O75460",
       "structure": "",
@@ -487,7 +424,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "target": "Penicillin-binding protein 3",
       "uniprot": "Q5HNZ7",
       "structure": "",
@@ -531,7 +468,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "target": "Frizzled-8",
       "uniprot": "Q61091",
       "structure": "",
@@ -566,7 +503,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "target": "5'-AMP-activated protein kinase catalytic subunit alpha-2",
       "uniprot": "P54646",
       "structure": "",
@@ -611,7 +548,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "target": "Biotin carboxylase",
       "uniprot": "P24182",
       "structure": "",
@@ -650,7 +587,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "target": "Sortase",
       "uniprot": "Q99ZN4",
       "structure": "",
@@ -688,7 +625,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "target": "Alpha-2,3/2,6-sialyltransferase/sialidase",
       "uniprot": "Q15KI8",
       "structure": "",
@@ -725,6 +662,59 @@
         355,
         356,
         357
+      ]
+    },
+    {
+      "rank": 17,
+      "target": "Tyrosine-protein kinase ABL1",
+      "uniprot": "P00519",
+      "structure": "",
+      "check": "pocket conformational change",
+      "verdict": "HIGHEST",
+      "band": 1,
+      "band_range": "< 91.8",
+      "pocket_plddt": 90.5,
+      "protein_plddt": 63.4,
+      "n_pocket_residues": 30,
+      "pocket_source": "detected: 66K in 5hu9 chain A",
+      "pocket_detected": "true",
+      "band_rate_external": 0.236,
+      "band_rate_discovery": 0.213,
+      "smoothed_estimate": 0.137,
+      "recommended_action": "sample conformations before docking",
+      "flagged_for_ensemble": "true",
+      "error": "",
+      "pocket_residues": [
+        248,
+        253,
+        256,
+        269,
+        270,
+        271,
+        286,
+        289,
+        290,
+        293,
+        298,
+        299,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        321,
+        322,
+        354,
+        359,
+        360,
+        361,
+        362,
+        370,
+        379,
+        380,
+        381,
+        382
       ]
     },
     {
@@ -1993,69 +1983,6 @@
     },
     {
       "rank": 48,
-      "target": "Chalcone synthase 1",
-      "uniprot": "A2ZEX7",
-      "structure": "",
-      "check": "pocket conformational change",
-      "verdict": "MODERATE",
-      "band": 3,
-      "band_range": "94.6\u201396.4",
-      "pocket_plddt": 95.7,
-      "protein_plddt": 96.6,
-      "n_pocket_residues": 40,
-      "pocket_source": "detected: largest buried cavity on the AlphaFold model, 40 residues (geometric, unvalidated)",
-      "pocket_detected": "true",
-      "band_rate_external": 0.09,
-      "band_rate_discovery": 0.104,
-      "smoothed_estimate": 0.088,
-      "recommended_action": "dock the single frame; ensemble only if this target is a priority",
-      "flagged_for_ensemble": "false",
-      "error": "",
-      "pocket_residues": [
-        58,
-        61,
-        62,
-        65,
-        135,
-        166,
-        167,
-        195,
-        196,
-        197,
-        199,
-        200,
-        202,
-        209,
-        210,
-        211,
-        213,
-        214,
-        215,
-        216,
-        217,
-        218,
-        219,
-        257,
-        266,
-        268,
-        270,
-        271,
-        272,
-        274,
-        275,
-        306,
-        308,
-        309,
-        310,
-        311,
-        312,
-        339,
-        341,
-        377
-      ]
-    },
-    {
-      "rank": 49,
       "target": "Nucleoside deoxyribosyltransferase",
       "uniprot": "Q9R5V5",
       "structure": "",
@@ -2095,7 +2022,7 @@
       ]
     },
     {
-      "rank": 50,
+      "rank": 49,
       "target": "Metallo-beta-lactamase type 2",
       "uniprot": "C7C422",
       "structure": "",
@@ -2128,7 +2055,7 @@
       ]
     },
     {
-      "rank": 51,
+      "rank": 50,
       "target": "Bromodomain-containing protein 2",
       "uniprot": "P25440",
       "structure": "",
@@ -2164,7 +2091,7 @@
       ]
     },
     {
-      "rank": 52,
+      "rank": 51,
       "target": "Pyrimidine/purine nucleotide 5'-monophosphate nucleosidase",
       "uniprot": "P0ADR8",
       "structure": "",
@@ -2195,7 +2122,7 @@
       ]
     },
     {
-      "rank": 53,
+      "rank": 52,
       "target": "3-dehydroquinate dehydratase",
       "uniprot": "P24670",
       "structure": "",
@@ -2234,7 +2161,7 @@
       ]
     },
     {
-      "rank": 54,
+      "rank": 53,
       "target": "Corrinoid adenosyltransferase",
       "uniprot": "P9WP99",
       "structure": "",
@@ -2271,7 +2198,7 @@
       ]
     },
     {
-      "rank": 55,
+      "rank": 54,
       "target": "Peptidoglycan D,D-transpeptidase FtsI",
       "uniprot": "P0AD68",
       "structure": "",
@@ -2301,7 +2228,7 @@
       ]
     },
     {
-      "rank": 56,
+      "rank": 55,
       "target": "Ketol-acid reductoisomerase (NADP(+))",
       "uniprot": "Q04M32",
       "structure": "",
@@ -2351,7 +2278,7 @@
       ]
     },
     {
-      "rank": 57,
+      "rank": 56,
       "target": "Peptidoglycan D,D-transpeptidase FtsI",
       "uniprot": "G3XD46",
       "structure": "",
@@ -2392,7 +2319,7 @@
       ]
     },
     {
-      "rank": 58,
+      "rank": 57,
       "target": "ATP-dependent Clp protease proteolytic subunit",
       "uniprot": "Q9JZ38",
       "structure": "",
@@ -2426,7 +2353,7 @@
       ]
     },
     {
-      "rank": 59,
+      "rank": 58,
       "target": "3-oxoacyl-[acyl-carrier-protein] reductase",
       "uniprot": "V5VHN7",
       "structure": "",
@@ -2482,7 +2409,7 @@
       ]
     },
     {
-      "rank": 60,
+      "rank": 59,
       "target": "6-dimethylallyltryptophan synthase",
       "uniprot": "D6RT90",
       "structure": "",
@@ -2519,7 +2446,7 @@
       ]
     },
     {
-      "rank": 61,
+      "rank": 60,
       "target": "Bisphosphoglycerate mutase",
       "uniprot": "P07738",
       "structure": "",
@@ -2556,7 +2483,7 @@
       ]
     },
     {
-      "rank": 62,
+      "rank": 61,
       "target": "Serine protease 1",
       "uniprot": "P00760",
       "structure": "",
@@ -2597,7 +2524,7 @@
       ]
     },
     {
-      "rank": 63,
+      "rank": 62,
       "target": "Chitinase",
       "uniprot": "Q8I6X8",
       "structure": "",
@@ -2634,7 +2561,7 @@
       ]
     },
     {
-      "rank": 64,
+      "rank": 63,
       "target": "Uncharacterized protein",
       "uniprot": "A0A1L9TCT0",
       "structure": "",
@@ -2679,7 +2606,7 @@
       ]
     },
     {
-      "rank": 65,
+      "rank": 64,
       "target": "Casein kinase II subunit alpha-1",
       "uniprot": "Q08467",
       "structure": "",
@@ -2710,7 +2637,7 @@
       ]
     },
     {
-      "rank": 66,
+      "rank": 65,
       "target": "Tryparedoxin",
       "uniprot": "O77404",
       "structure": "",
@@ -2743,7 +2670,7 @@
       ]
     },
     {
-      "rank": 67,
+      "rank": 66,
       "target": "ATP-dependent Clp protease proteolytic subunit",
       "uniprot": "P0A6G7",
       "structure": "",
@@ -2789,7 +2716,7 @@
       ]
     },
     {
-      "rank": 68,
+      "rank": 67,
       "target": "Trans-O-hydroxybenzylidenepyruvate hydratase-aldolase",
       "uniprot": "Q51947",
       "structure": "",
@@ -2831,7 +2758,7 @@
       ]
     },
     {
-      "rank": 69,
+      "rank": 68,
       "target": "cysteine-S-conjugate beta-lyase",
       "uniprot": "A0A9X7GT53",
       "structure": "",
@@ -2864,7 +2791,7 @@
       ]
     },
     {
-      "rank": 70,
+      "rank": 69,
       "target": "Avidin",
       "uniprot": "P02701",
       "structure": "",
@@ -2907,7 +2834,7 @@
       ]
     },
     {
-      "rank": 71,
+      "rank": 70,
       "target": "Geranyl diphosphate phosphohydrolase",
       "uniprot": "M4I1C6",
       "structure": "",
@@ -2947,7 +2874,7 @@
       ]
     },
     {
-      "rank": 72,
+      "rank": 71,
       "target": "Inositol-tetrakisphosphate 1-kinase",
       "uniprot": "Q13572",
       "structure": "",
@@ -2999,7 +2926,7 @@
       ]
     },
     {
-      "rank": 73,
+      "rank": 72,
       "target": "Chloride intracellular channel protein 1",
       "uniprot": "O00299",
       "structure": "",
@@ -3032,7 +2959,7 @@
       ]
     },
     {
-      "rank": 74,
+      "rank": 73,
       "target": "Methylated-DNA--protein-cysteine methyltransferase",
       "uniprot": "Q973C7",
       "structure": "",
@@ -3071,7 +2998,7 @@
       ]
     },
     {
-      "rank": 75,
+      "rank": 74,
       "target": "PLP-dependent aminotransferase MppQ",
       "uniprot": "Q643B9",
       "structure": "",
@@ -3111,7 +3038,7 @@
       ]
     },
     {
-      "rank": 76,
+      "rank": 75,
       "target": "6-dehydroglucose reductase",
       "uniprot": "A9CEY6",
       "structure": "",
@@ -3162,7 +3089,7 @@
       ]
     },
     {
-      "rank": 77,
+      "rank": 76,
       "target": "Deoxyribose-phosphate aldolase",
       "uniprot": "P0A6L0",
       "structure": "",
@@ -3206,7 +3133,7 @@
       ]
     },
     {
-      "rank": 78,
+      "rank": 77,
       "target": "Uncharacterized hydrolase SAOUHSC_02900",
       "uniprot": "Q2FV39",
       "structure": "",
@@ -3235,7 +3162,7 @@
       ]
     },
     {
-      "rank": 79,
+      "rank": 78,
       "target": "dCTP deaminase",
       "uniprot": "Q8X251",
       "structure": "",
@@ -3274,7 +3201,7 @@
       ]
     },
     {
-      "rank": 80,
+      "rank": 79,
       "target": "Ketohexokinase",
       "uniprot": "P97328",
       "structure": "",
@@ -3321,7 +3248,7 @@
       ]
     },
     {
-      "rank": 81,
+      "rank": 80,
       "target": "DNA damage-binding protein 1",
       "uniprot": "Q16531",
       "structure": "",
@@ -3352,7 +3279,7 @@
       ]
     },
     {
-      "rank": 82,
+      "rank": 81,
       "target": "Beta-hydroxyacid dehydrogenase, 3-hydroxyisobutyrate dehydrogenase",
       "uniprot": "E2PUR9",
       "structure": "",
@@ -3399,7 +3326,7 @@
       ]
     },
     {
-      "rank": 83,
+      "rank": 82,
       "target": "Programmed cell death 1 ligand 1",
       "uniprot": "Q9NZQ7",
       "structure": "",
@@ -3436,7 +3363,7 @@
       ]
     },
     {
-      "rank": 84,
+      "rank": 83,
       "target": "O-acetylhomoserine/O-acetylserine sulfhydrylase",
       "uniprot": "E4QC33",
       "structure": "",
@@ -3469,7 +3396,7 @@
       ]
     },
     {
-      "rank": 85,
+      "rank": 84,
       "target": "Glutathione S-transferase E14",
       "uniprot": "Q7JYX0",
       "structure": "",
@@ -3509,7 +3436,7 @@
       ]
     },
     {
-      "rank": 86,
+      "rank": 85,
       "target": "ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1",
       "uniprot": "P28907",
       "structure": "",
@@ -3548,7 +3475,7 @@
       ]
     },
     {
-      "rank": 87,
+      "rank": 86,
       "target": "Tetanus toxin",
       "uniprot": "P04958",
       "structure": "",
@@ -3579,7 +3506,7 @@
       ]
     },
     {
-      "rank": 88,
+      "rank": 87,
       "target": "Periplasmic substrate-binding transport protein",
       "uniprot": "A0A085U4N5",
       "structure": "",
@@ -3609,7 +3536,7 @@
       ]
     },
     {
-      "rank": 89,
+      "rank": 88,
       "target": "Acetyl-CoA C-acyltransferase",
       "uniprot": "A0A915Q9D3",
       "structure": "",
@@ -3653,7 +3580,7 @@
       ]
     },
     {
-      "rank": 90,
+      "rank": 89,
       "target": "S-adenosylmethionine synthase",
       "uniprot": "Q58605",
       "structure": "",
@@ -3689,7 +3616,7 @@
       ]
     },
     {
-      "rank": 91,
+      "rank": 90,
       "target": "Sigma non-opioid intracellular receptor 1",
       "uniprot": "Q6DCU6",
       "structure": "",
@@ -3732,7 +3659,7 @@
       ]
     },
     {
-      "rank": 92,
+      "rank": 91,
       "target": "S-norcoclaurine synthase",
       "uniprot": "Q67A25",
       "structure": "",
@@ -3775,7 +3702,7 @@
       ]
     },
     {
-      "rank": 93,
+      "rank": 92,
       "target": "Hydroxylase",
       "uniprot": "O05773",
       "structure": "",
@@ -3818,7 +3745,7 @@
       ]
     },
     {
-      "rank": 94,
+      "rank": 93,
       "target": "Protein arginine N-methyltransferase 6",
       "uniprot": "Q6NZB1",
       "structure": "",
@@ -3867,7 +3794,7 @@
       ]
     },
     {
-      "rank": 95,
+      "rank": 94,
       "target": "Endoplasmic reticulum chaperone BiP",
       "uniprot": "P11021",
       "structure": "",
@@ -3915,7 +3842,7 @@
       ]
     },
     {
-      "rank": 96,
+      "rank": 95,
       "target": "Cathepsin K",
       "uniprot": "P43235",
       "structure": "",
@@ -3958,7 +3885,7 @@
       ]
     },
     {
-      "rank": 97,
+      "rank": 96,
       "target": "Lysozyme C",
       "uniprot": "P00698",
       "structure": "",
@@ -3987,7 +3914,7 @@
       ]
     },
     {
-      "rank": 98,
+      "rank": 97,
       "target": "Farnesyl pyrophosphate synthase",
       "uniprot": "Q86C09",
       "structure": "",
@@ -4018,7 +3945,7 @@
       ]
     },
     {
-      "rank": 99,
+      "rank": 98,
       "target": "Choline O-acetyltransferase",
       "uniprot": "P28329",
       "structure": "",
@@ -4060,7 +3987,7 @@
       ]
     },
     {
-      "rank": 100,
+      "rank": 99,
       "target": "Formate dehydrogenase",
       "uniprot": "A0A0A1EQY0",
       "structure": "",
@@ -4121,7 +4048,7 @@
       ]
     },
     {
-      "rank": 101,
+      "rank": 100,
       "target": "Beta-lactamase",
       "uniprot": "Q8RLA6",
       "structure": "",
@@ -4159,7 +4086,7 @@
       ]
     },
     {
-      "rank": 102,
+      "rank": 101,
       "target": "4-hydroxy-tetrahydrodipicolinate synthase",
       "uniprot": "A0A0F4VK59",
       "structure": "",
@@ -4199,7 +4126,7 @@
       ]
     },
     {
-      "rank": 103,
+      "rank": 102,
       "target": "Peptidyl-prolyl cis-trans isomerase A",
       "uniprot": "P62937",
       "structure": "",
@@ -4241,7 +4168,7 @@
       ]
     },
     {
-      "rank": 104,
+      "rank": 103,
       "target": "Glutathione S-transferase P 1",
       "uniprot": "P19157",
       "structure": "",
@@ -4282,7 +4209,7 @@
       ]
     },
     {
-      "rank": 105,
+      "rank": 104,
       "target": "Lectin OAA",
       "uniprot": "P84330",
       "structure": "",
@@ -4311,7 +4238,7 @@
       ]
     },
     {
-      "rank": 106,
+      "rank": 105,
       "target": "Concanavalin-Br",
       "uniprot": "P55915",
       "structure": "",
@@ -4340,7 +4267,7 @@
       ]
     },
     {
-      "rank": 107,
+      "rank": 106,
       "target": "4-hydroxybenzaldehyde dehydrogenase (NADP(+))",
       "uniprot": "Q59702",
       "structure": "",
@@ -4374,7 +4301,7 @@
       ]
     },
     {
-      "rank": 108,
+      "rank": 107,
       "target": "Phenazine biosynthesis protein A/B",
       "uniprot": "Q396C9",
       "structure": "",
@@ -4418,7 +4345,7 @@
       ]
     },
     {
-      "rank": 109,
+      "rank": 108,
       "target": "Acetylcholinesterase",
       "uniprot": "P04058",
       "structure": "",
@@ -4466,7 +4393,7 @@
       ]
     },
     {
-      "rank": 110,
+      "rank": 109,
       "target": "Clan CA, family C40, NlpC/P60 superfamily cysteine peptidase",
       "uniprot": "A2FQ38",
       "structure": "",
@@ -4500,7 +4427,7 @@
       ]
     },
     {
-      "rank": 111,
+      "rank": 110,
       "target": "Macrophage migration inhibitory factor",
       "uniprot": "P14174",
       "structure": "",
@@ -4531,7 +4458,7 @@
       ]
     },
     {
-      "rank": 112,
+      "rank": 111,
       "target": "Carbonic anhydrase 2",
       "uniprot": "P00918",
       "structure": "",
@@ -4571,7 +4498,7 @@
       ]
     },
     {
-      "rank": 113,
+      "rank": 112,
       "target": "Beta-glucuronidase",
       "uniprot": "D2Q7B1",
       "structure": "",
@@ -4609,7 +4536,7 @@
       ]
     },
     {
-      "rank": 114,
+      "rank": 113,
       "target": "Beta-lactamase",
       "uniprot": "Q6ZXB6",
       "structure": "",
@@ -4650,7 +4577,7 @@
       ]
     },
     {
-      "rank": 115,
+      "rank": 114,
       "target": "Beta-lactamase",
       "uniprot": "A0A0H3KN52",
       "structure": "",
@@ -4691,7 +4618,7 @@
       ]
     },
     {
-      "rank": 116,
+      "rank": 115,
       "target": "Beta-lactamase",
       "uniprot": "C8CP57",
       "structure": "",
@@ -4728,7 +4655,7 @@
       ]
     },
     {
-      "rank": 117,
+      "rank": 116,
       "target": "Beta-glucosidase",
       "uniprot": "A0A2I4PGZ0",
       "structure": "",
@@ -4769,7 +4696,7 @@
       ]
     },
     {
-      "rank": 118,
+      "rank": 117,
       "target": "Beta-galactosidase III",
       "uniprot": "Q93GI5",
       "structure": "",
@@ -4805,7 +4732,7 @@
       ]
     },
     {
-      "rank": 119,
+      "rank": 118,
       "target": "Asl1-like glycosyl hydrolase catalytic domain-containing protein",
       "uniprot": "A0A179UGT5",
       "structure": "",
@@ -4837,7 +4764,7 @@
       ]
     },
     {
-      "rank": 120,
+      "rank": 119,
       "target": "Endo-1,4-beta-xylanase",
       "uniprot": "P23360",
       "structure": "",
@@ -4865,6 +4792,28 @@
         291,
         292
       ]
+    },
+    {
+      "rank": 120,
+      "target": "Chalcone synthase 1",
+      "uniprot": "A2ZEX7",
+      "structure": "",
+      "check": "pocket conformational change",
+      "verdict": "not checked",
+      "band": "",
+      "band_range": "",
+      "pocket_plddt": "",
+      "protein_plddt": "",
+      "n_pocket_residues": "",
+      "pocket_source": "",
+      "pocket_detected": "",
+      "band_rate_external": "",
+      "band_rate_discovery": "",
+      "smoothed_estimate": "",
+      "recommended_action": "cannot flag \u2014 supply a pocket",
+      "flagged_for_ensemble": "false",
+      "error": "no usable ligand pocket in the 7 best-resolution of 7 ligand-bound entries of A2ZEX7 (9uu9: no chain in 9uu9 matches A2ZEX7 (best sequence match 81%); is this the right PDB entry?). Supply the pocket residues, or a structure with a ligand in it. --pocket-mode geometric will guess at the pocket, but it is measured at AUROC 0.605 against 0.762 for a real ligand pocket, so the verdict would not mean much",
+      "pocket_residues": []
     }
   ]
 }

@@ -1,5 +1,9 @@
 # flexflag
 
+[![CI](https://github.com/Dar-kSun/flexflag-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/Dar-kSun/flexflag-v2/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **Runs after structure retrieval, before docking: before you dock into an AlphaFold
 structure, check whether the pocket holds still.**
 On 833 protein structures released *after* AlphaFold2's training cutoff, pockets in the
@@ -78,23 +82,26 @@ flexflag batch P24941 Q9HWI0 ... -o report.html        # or bare accessions, not
 ```
 
 ```
-120 targets · 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) · 81 to dock as a single frame
+120 targets · 39 flagged for ensemble sampling (bands 1-2 (highest / elevated)) · 80 to dock as a single frame · 1 could not be flagged
 
 Compute: 39 ensemble runs instead of 120 ensemble runs — 81 ensemble runs less (68%);
 estimate, not a measurement: 1 ensemble run per target (the documented default;
---cost-per-ensemble / --cost-unit to change it).
+--cost-per-ensemble / --cost-unit to change it). The 1 target that could not be
+flagged is counted in both figures.
 What that buys: on the external set's band rates (n = 833), those 39 targets hold about
-8.3 of the 11.8 targets expected to reshape by more than 2 Å (70% of them).
-Pockets: 120 of 120 were detected rather than supplied. A different pocket definition
+8.3 of the 11.7 targets expected to reshape by more than 2 Å (71% of them).
+Pockets: 119 of 120 were detected rather than supplied. A different pocket definition
 gives a different verdict, so check those rows.
 flexflag flags risk. It does not predict the other conformation, and the band cut above
 is a budget policy, not part of the validated rule.
 ```
 
 That run took 120 bare accessions and no local files. Ensembles on the 39 riskiest
-rather than all 120 is **a third of the compute, still covering about 70% of the
+rather than all 120 is **a third of the compute, still covering about 71% of the
 targets the band rates expect to move** — an expectation over a list with this band
-composition, not a probability for any one target.
+composition, not a probability for any one target. One target had no usable
+ligand-bound structure, so it was declined rather than guessed at, and the run says so
+instead of quietly scoring it.
 
 The compute figure is **yours**: the default unit is one abstract "ensemble run", and
 every cost line says it is an estimate and names the unit cost it used.
@@ -104,10 +111,11 @@ the rule and its band rates do not move.
 
 Given only an accession, flexflag borrows the pocket from the best-resolution
 ligand-bound PDB entry of the same protein, which is the definition every number here
-was measured with — 118 of the 120 above. Failing that it falls back to a geometric
-cavity scan and **says so in that row**, because a pocket found without a ligand is
-weaker: Section 4 puts the comparable P2Rank mode at 0.67 against 0.76. A pocket you
-supply always wins over either.
+was measured with — 119 of the 120 above. If the protein has never been solved with
+anything bound, it **declines** rather than guessing: the built-in geometric cavity
+scan was measured for this work and is at chance on the discovery set (Section 4), so
+it is opt-in only and every row it produces carries that number. A pocket you supply
+always wins.
 
 As a pipeline step, it hands your table back with columns added — same rows, same
 order, nothing removed — and can stamp the verdict into the receptor files themselves
@@ -119,9 +127,12 @@ flexflag batch receptors/*.cif --stamp-dir prepared/
 ```
 
 Full worked example over 120 external-set accessions, with no local structure files:
-[`results/batch/`](results/batch/) (the list, the ranked table, the JSON and the HTML
-report). Those targets come from the evaluation set, so it illustrates the output
-rather than being new predictions. Details and the full column list:
+[`results/batch/`](results/batch/) — the
+[input list](results/batch/targets.csv), the
+[ranked table](results/batch/report.csv) (GitHub renders it), the
+[JSON](results/batch/report.json), and `report.html`, which GitHub shows as source, so
+download it to read it. Those targets come from the evaluation set, so it illustrates
+the output rather than being new predictions. Details and the full column list:
 [triage-at-scale](docs/triage-at-scale.md).
 
 ## Results
@@ -227,6 +238,7 @@ Pocket-pLDDT AUROC at 2 Å, discovery / external:
 | **Label test–retest** (a second, independent apo–holo pair) | κ = 0.20 / 0.44 between pairs; pocket pLDDT predicts the retest label at 0.688 / 0.775, vs 0.654 / 0.836 for the first pair's own RMSD | **Labels are noisy**; the rule tracks the protein about as well as a repeat measurement does |
 | **Many ligands per protein** (apo fixed, up to 10 holos) | 88–89% of proteins with ≥ 3 ligands are consistent; "any ligand moves": 0.701 / 0.748 | Pocket change is mostly a property of the protein, not the ligand |
 | **No ligand at all:** P2Rank pocket on the AlphaFold model (top-1) | 0.577 / 0.670; P2Rank's top pocket is the true one in ~65% | **Works, but weaker.** Best when you know your pocket |
+| **No ligand at all, no extra tools:** this repo's own geometric cavity scan (largest cavity) | 0.485 [0.423, 0.548] / 0.605 [0.551, 0.661]; the true pocket is recovered 36% / 46% of the time, and cavities hit the 40-residue cap against a median true pocket of 17 | **It does not work.** At chance on the discovery set, so `flexflag batch` declines rather than using it ([detect.md](results/robustness/detect.md)) |
 | **Protein language model:** ESM-2 650M pocket embedding (+ pLDDT) | ESM alone 0.613 / 0.599; ESM + pLDDT vs pLDDT: +0.007 / **−0.065** [−0.131, −0.002] | ESM adds nothing and overfits families; the simple rule wins |
 | **Docking** (Vina, crystal ligand re-docked into holo / apo / AlphaFold; external random sample, 145 proteins; [plan](docs/plan-v0.6-docking.md)) | Success 28% / 3% / 10%. Pocket pLDDT vs AlphaFold failure where holo docking worked: **0.593 [0.379, 0.793]** (30/40), same as whole-protein pLDDT (0.587) | **Inconclusive, underpowered.** Does not meet the pre-declared bar; see [findings](docs/findings.md) |
 
@@ -294,7 +306,7 @@ structure.
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"   # Windows: .venv\Scripts\
-pytest                                   # 78 tests, offline, a few seconds
+pytest                                   # 94 tests, offline, a few seconds
 bash scripts/rebuild_all.sh              # every dataset and result, ~1 h with a warm cache
 ```
 
@@ -317,8 +329,30 @@ Individual steps, in order:
 
 `data/apobind_pairs.csv` (the APObind pair list) is committed. Regenerating it from
 APObind's `apobind_all.csv` needs one manual browser download (see
-[data-choice](docs/data-choice.md)). Results are deterministic (seed 0), and the
-committed `results/` match the numbers above.
+[data-choice](docs/data-choice.md)). Results are deterministic given the dataset
+(seed 0), and the committed `results/` match the numbers above.
+
+**How closely a rebuild matches, and why not exactly.** Both datasets are assembled
+from live databases, so the protein list moves as the PDB grows and entries are
+remediated. A rebuild on 2026-12-01 found 907 discovery pairs against the committed 916
+and 842 external against 833, and refitted the rule to
+`sigmoid(6.807 − 0.0954 · pocket pLDDT)` against the published
+`sigmoid(6.821 − 0.0957 · pocket pLDDT)` — the same rule to three decimal places, on a
+set that is 1% different. Expect that, not a bit-identical result. `flexflag/rule.json`
+and `results/` stay as published, and `tests/test_rule_frozen.py` fails if anything
+moves them, so a rebuild cannot quietly reissue the numbers the README quotes.
+
+Two things that made rebuilds untrustworthy, both now fixed and tested:
+
+- A **rate-limited run used to look successful.** Failed downloads were recorded in
+  `dropped.csv` beside the scientific exclusions, so a run at the old `--workers 24`
+  silently kept 563 of 916 pairs and refitted the rule to
+  `sigmoid(4.341 − 0.0698 · pocket pLDDT)` without raising. Both builds now refuse to
+  write a dataset that lost proteins to the network; `--allow-network-drops` overrides
+  it deliberately. Download concurrency defaults to 6 (`FLEXFLAG_WORKERS`).
+- **Caches derived from the dataset went stale.** The cached clustering was reused if
+  it merely existed, so a grown external set ended the run in a `KeyError` an hour in.
+  Coverage now decides, and `rebuild_all.sh` clears those caches first.
 
 **Tools on Windows.** MMseqs2: unzip the `mmseqs-win64` release to a path without
 spaces (default looked up: `%LOCALAPPDATA%\flexflag\mmseqs`), then run
@@ -336,11 +370,13 @@ runs: `powershell -ExecutionPolicy Bypass -File scripts\overnight.ps1`.
   labels, and part is real ligand-to-ligand variation.
 - **Misses confident domain closures.** Adenylate kinase is the example. Hinge motions
   that close rigid, well-predicted domains over a pocket are invisible to pLDDT.
-- **The pocket must be supplied.** With P2Rank-predicted pockets and no ligand, AUROC
-  drops to 0.58–0.67. A pocket that only forms on binding (cryptic) may be hard to
-  specify. `flexflag batch` over a bare accession therefore prefers to borrow the
-  pocket from a ligand-bound PDB entry of the same protein, and labels every row that
-  fell back to geometric detection as unvalidated.
+- **The pocket must be supplied, or borrowed from a ligand-bound structure.** Pocket
+  prediction without a ligand loses most of the signal: P2Rank's top-1 pocket gives
+  0.58–0.67, and this repo's own geometric cavity scan is at chance on the discovery
+  set (Section 4). `flexflag batch` over a bare accession therefore borrows the pocket
+  from a ligand-bound PDB entry of the same protein and declines when there is none,
+  rather than guessing. A pocket that only forms on binding (cryptic) may be hard to
+  specify at all.
 - **Datasets.** Both lean toward well-studied, crystallisable drug targets (30–39%
   human). Viral polyproteins (no AlphaFold DB model), proteins over 1,500 residues and
   peptide ligands are excluded. The external set's "strict apo" rule (no ligands, ions
@@ -379,8 +415,9 @@ Next:
   inconclusive. The full external set (`scripts/overnight_docking.ps1`, about 10 h)
   would roughly quadruple the primary-endpoint sample.
 - Features aimed at hinge closures (the adenylate kinase failure mode).
-- Better ligand-free pocket selection: both options measured so far (P2Rank top-1, and
-  the built-in detector in Section 4) lose a lot of the signal.
+- **Better ligand-free pocket selection.** This is now the clearest gap: both options
+  measured (P2Rank top-1, and the built-in cavity scan) lose most of the signal, so a
+  protein never solved with a ligand cannot be flagged at all.
 - Side-chain-specific labels.
 - Further pre-flight checks under the same verdict table.
 
