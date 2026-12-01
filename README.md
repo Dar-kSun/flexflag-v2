@@ -1,5 +1,9 @@
 # flexflag
 
+[![CI](https://github.com/Dar-kSun/flexflag-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/Dar-kSun/flexflag-v2/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **Runs after structure retrieval, before docking: before you dock into an AlphaFold
 structure, check whether the pocket holds still.**
 On 833 protein structures released *after* AlphaFold2's training cutoff, pockets in the
@@ -119,9 +123,12 @@ flexflag batch receptors/*.cif --stamp-dir prepared/
 ```
 
 Full worked example over 120 external-set accessions, with no local structure files:
-[`results/batch/`](results/batch/) (the list, the ranked table, the JSON and the HTML
-report). Those targets come from the evaluation set, so it illustrates the output
-rather than being new predictions. Details and the full column list:
+[`results/batch/`](results/batch/) — the
+[input list](results/batch/targets.csv), the
+[ranked table](results/batch/report.csv) (GitHub renders it), the
+[JSON](results/batch/report.json), and `report.html`, which GitHub shows as source, so
+download it to read it. Those targets come from the evaluation set, so it illustrates
+the output rather than being new predictions. Details and the full column list:
 [triage-at-scale](docs/triage-at-scale.md).
 
 ## Results
