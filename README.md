@@ -236,7 +236,7 @@ structure.
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"   # Windows: .venv\Scripts\
-pytest                                   # 22 tests, offline, a few seconds
+pytest                                   # 78 tests, offline, a few seconds
 bash scripts/rebuild_all.sh              # every dataset and result, ~1 h with a warm cache
 ```
 
@@ -255,6 +255,7 @@ Individual steps, in order:
 | `11_esm_embed.py`, `12_esm_eval.py` | ESM-2 embeddings (GPU recommended; `pip install torch fair-esm`) and evaluation |
 | `13_multipair.py` | Many ligands per protein |
 | `14_docking.py` | Docking validation with AutoDock Vina 1.2.7 (`pip install -e ".[docking]"` plus the Vina executable; `--hours` sets a time budget) |
+| `15_detect.py` | The built-in geometric pocket detector, measured on the same harness as `10_p2rank.py` (no extra tools) |
 
 `data/apobind_pairs.csv` (the APObind pair list) is committed. Regenerating it from
 APObind's `apobind_all.csv` needs one manual browser download (see
@@ -279,7 +280,9 @@ runs: `powershell -ExecutionPolicy Bypass -File scripts\overnight.ps1`.
   that close rigid, well-predicted domains over a pocket are invisible to pLDDT.
 - **The pocket must be supplied.** With P2Rank-predicted pockets and no ligand, AUROC
   drops to 0.58–0.67. A pocket that only forms on binding (cryptic) may be hard to
-  specify.
+  specify. `flexflag batch` over a bare accession therefore prefers to borrow the
+  pocket from a ligand-bound PDB entry of the same protein, and labels every row that
+  fell back to geometric detection as unvalidated.
 - **Datasets.** Both lean toward well-studied, crystallisable drug targets (30–39%
   human). Viral polyproteins (no AlphaFold DB model), proteins over 1,500 residues and
   peptide ligands are excluded. The external set's "strict apo" rule (no ligands, ions
@@ -300,9 +303,17 @@ runs: `powershell -ExecutionPolicy Bypass -File scripts\overnight.ps1`.
 
 ## Status
 
-**v0.1.2.** Done: both datasets, labels, cluster-aware CV with a leakage assertion,
+**v0.2.0.** Done: both datasets, labels, cluster-aware CV with a leakage assertion,
 pLDDT baselines, pocket-level analysis, pre-declared external validation, calibration,
-threshold sensitivity, the stress tests in Section 4, and the CLI.
+threshold sensitivity, the stress tests in Section 4, and the CLI — `flexflag check`
+for one target, `flexflag batch` for a whole list, `flexflag annotate` as a pipeline
+step ([spec](docs/SPEC_TRIAGE_AT_SCALE.md),
+[decisions](docs/triage-at-scale.md)).
+
+Scoped out of the triage work, deliberately: no compute-cost default is shipped (the
+unit cost is yours, and every cost line says so); nothing was retuned; no new file
+format was invented; and the other pre-wet-lab handoff checks are not built — only the
+output shape that admits them.
 
 Next:
 
@@ -310,8 +321,10 @@ Next:
   inconclusive. The full external set (`scripts/overnight_docking.ps1`, about 10 h)
   would roughly quadruple the primary-endpoint sample.
 - Features aimed at hinge closures (the adenylate kinase failure mode).
-- Better ligand-free pocket selection than P2Rank's top-1.
+- Better ligand-free pocket selection: both options measured so far (P2Rank top-1, and
+  the built-in detector in Section 4) lose a lot of the signal.
 - Side-chain-specific labels.
+- Further pre-flight checks under the same verdict table.
 
 ## Citations
 

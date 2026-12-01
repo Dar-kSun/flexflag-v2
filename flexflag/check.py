@@ -55,17 +55,30 @@ def parse_residues(spec: str) -> list[int]:
 
 
 def _afdb(fn, uniprot: str):
-    """Call an AlphaFold DB accessor, turning HTTP failures into a plain LookupError."""
+    """Call an AlphaFold DB accessor, turning HTTP failures into a plain LookupError.
+
+    "Not found" and "the service would not serve us" are different problems, and a
+    batch run has to tell them apart: saying a valid accession does not exist because
+    the server was rate-limiting is worse than saying nothing.
+    """
     import requests
 
     from flexflag.data.cache import NotFound
 
     try:
         return fn(uniprot)
-    except (NotFound, requests.HTTPError):
+    except NotFound:
         raise LookupError(
             f"{uniprot} not found in AlphaFold DB (is it a UniProt accession?)"
         ) from None
+    except requests.HTTPError as e:
+        status = e.response.status_code if e.response is not None else "?"
+        if status == 404:
+            raise LookupError(
+                f"{uniprot} not found in AlphaFold DB (is it a UniProt accession?)"
+            ) from None
+        hint = " (rate-limited; try fewer --workers)" if status == 429 else ""
+        raise LookupError(f"AlphaFold DB returned HTTP {status} for {uniprot}{hint}") from None
     except requests.RequestException as e:
         raise LookupError(f"could not reach AlphaFold DB: {e}") from None
 

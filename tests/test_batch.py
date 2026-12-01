@@ -31,6 +31,10 @@ from flexflag.report import LIMITS, POSITION
 
 FIX = Path(__file__).parent / "fixtures"
 
+# The genuine accessors, kept before the offline fixture replaces them.
+_real_plddt = alphafold.plddt
+_real_entry_info = alphafold.entry_info
+
 # Pocket pLDDT wanted per band, from rule.json's edges [91.8, 94.6, 96.4, 97.9].
 BAND_PLDDT = [85.0, 93.0, 95.5, 97.0, 99.0]
 POCKET = "1-10"
@@ -359,3 +363,22 @@ def test_one_broken_target_does_not_lose_the_rest(tmp_path, monkeypatch):
     assert broken["recommended_action"]  # still has an action: supply a pocket
     assert sum(bool(r["band"]) for r in rows) == 4  # the other four are scored
     assert "1 could not be flagged" in output
+
+
+def test_a_table_of_accessions_and_structures_uses_the_given_structure(tmp_path, monkeypatch):
+    """`uniprot,pdb` is a common pipeline table: the pocket comes from the structure."""
+    import flexflag.data.alphafold as af
+
+    # The real committed AlphaFold DB fixtures, so the UniProt numbering lines up.
+    monkeypatch.setattr(af, "fetch", lambda url, subdir, name, retries=3: FIX / "afdb" / name)
+    monkeypatch.setattr(af, "plddt", _real_plddt)
+    monkeypatch.setattr(af, "entry_info", _real_entry_info)
+    listing = tmp_path / "t.csv"
+    listing.write_text(f"uniprot,pdb\nP69441,{FIX / '1ake_A.cif'}\n", encoding="utf-8")
+    out = tmp_path / "r.csv"
+    run("batch", listing, "-o", tmp_path / "r.html", "--csv", out, "--quiet")
+    with out.open(encoding="utf-8") as fh:
+        row = next(iter(csv.DictReader(fh)))
+    assert row["pocket_detected"] == "false"
+    assert "AP5 in 1ake_A chain A" in row["pocket_source"]
+    assert row["verdict"] == "MODERATE"  # the adenylate kinase blind spot, as documented
