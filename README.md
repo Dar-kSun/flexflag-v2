@@ -105,8 +105,9 @@ the rule and its band rates do not move.
 Given only an accession, flexflag borrows the pocket from the best-resolution
 ligand-bound PDB entry of the same protein, which is the definition every number here
 was measured with — 118 of the 120 above. Failing that it falls back to a geometric
-cavity scan and **says so in that row**, because that mode is weaker (Section 4
-measures how much). A pocket you supply always wins over either.
+cavity scan and **says so in that row**, because a pocket found without a ligand is
+weaker: Section 4 puts the comparable P2Rank mode at 0.67 against 0.76. A pocket you
+supply always wins over either.
 
 As a pipeline step, it hands your table back with columns added — same rows, same
 order, nothing removed — and can stamp the verdict into the receptor files themselves
