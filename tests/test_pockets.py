@@ -153,3 +153,57 @@ def test_a_geometric_pocket_says_it_is_unvalidated(monkeypatch):
     assert isinstance(pocket, Pocket)
     assert pocket.detected is True
     assert "unvalidated" in pocket.provenance
+
+
+# ----------------------------------------------------- reading pLDDT from a model
+
+
+def test_a_crystal_structures_b_factors_are_refused_not_scored():
+    """The B-factor column means pLDDT only in a predicted model."""
+    from flexflag.batch import plddt_from_structure
+
+    with pytest.raises(ValueError, match="does not look like pLDDT"):
+        plddt_from_structure(TRYPSIN)
+
+
+def test_b_factors_in_the_plddt_range_are_still_refused_if_they_vary_in_a_residue(tmp_path):
+    """The range alone is not enough: 5btr's B-factors average 75, like a good model.
+
+    A crystallographic B-factor varies between the atoms of one residue; pLDDT is a
+    per-residue score, so AlphaFold writes one value across the whole residue. That is
+    the test that actually separates them, so a rescaled crystal structure cannot pass.
+    """
+    import gemmi
+
+    from flexflag.batch import plddt_from_structure
+
+    st = gemmi.read_structure(str(FIX / "5btr_AD.cif"))
+    st.setup_entities()
+    for chain in st[0]:
+        for residue in chain:
+            for atom in residue:
+                atom.b_iso = min(99.0, atom.b_iso * 0.6)  # squeeze it into pLDDT's range
+    rescaled = tmp_path / "rescaled.pdb"
+    st.write_pdb(str(rescaled))
+    with pytest.raises(ValueError, match="varies within residues"):
+        plddt_from_structure(rescaled)
+
+
+def test_a_predicted_model_is_read(tmp_path):
+    import gemmi
+
+    from flexflag.batch import plddt_from_structure
+
+    st = gemmi.read_structure(str(AKE))
+    st.setup_entities()
+    st.remove_ligands_and_waters()
+    for chain in st[0]:
+        for i, residue in enumerate(chain):
+            for atom in residue:
+                atom.b_iso = 80.0 + (i % 15)  # one value per residue, as AlphaFold writes
+    model = tmp_path / "model.pdb"
+    st.write_pdb(str(model))
+    plddt, numbers, description = plddt_from_structure(model)
+    assert len(plddt) == len(numbers)
+    assert 80.0 <= plddt.mean() <= 95.0
+    assert "model.pdb" in description

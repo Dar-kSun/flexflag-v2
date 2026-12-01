@@ -60,6 +60,11 @@ COLUMNS = {
 
 STRUCTURE_SUFFIXES = (".cif", ".mmcif", ".pdb", ".ent", ".cif.gz", ".pdb.gz", ".ent.gz")
 
+# Refusing to read a crystal structure's B-factors as pLDDT. Measured on the committed
+# fixtures: predicted models are 100% flat within a residue, crystal structures 0-17%.
+MIN_MODEL_PLDDT = 20.0
+MIN_FLAT_FRACTION = 0.9
+
 
 @dataclass
 class Target:
@@ -225,13 +230,25 @@ def plddt_from_structure(path: str | Path) -> tuple[np.ndarray, list[int], str]:
         raise ValueError(f"{Path(path).name}: no amino-acid residues with a C-alpha atom")
     values = np.array([float(np.mean([a.b_iso for a in r])) for r in residues])
     numbers = [r.seqid.num for r in residues]
-    if values.max() > 100.0 or values.min() < 0.0 or values.mean() < 20.0:
+    name = Path(path).name
+    if values.max() > 100.0 or values.min() < 0.0 or values.mean() < MIN_MODEL_PLDDT:
         raise ValueError(
-            f"{Path(path).name}: the B-factor column does not look like pLDDT "
+            f"{name}: the B-factor column does not look like pLDDT "
             f"(mean {values.mean():.1f}, range {values.min():.1f}-{values.max():.1f}); "
             "is this a predicted model?"
         )
-    return values, numbers, f"local model {Path(path).name}"
+    # pLDDT is a per-residue score, so AlphaFold and ColabFold write the same value on
+    # every atom of a residue. A crystal structure's B-factors vary within a residue,
+    # which catches the case where the range alone happens to look like pLDDT.
+    flat = sum(max(a.b_iso for a in r) - min(a.b_iso for a in r) < 1e-6 for r in residues)
+    if flat / len(residues) < MIN_FLAT_FRACTION:
+        raise ValueError(
+            f"{name}: the B-factor column varies within residues "
+            f"({flat / len(residues):.0%} of residues have one value, expected "
+            f"{MIN_FLAT_FRACTION:.0%}+), so it is a crystallographic B-factor rather "
+            "than pLDDT; pass the UniProt accession instead"
+        )
+    return values, numbers, f"local model {name}"
 
 
 # ---------------------------------------------------------------------- scoring
