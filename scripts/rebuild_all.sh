@@ -16,8 +16,12 @@ run() { echo "=== $* ($(date +%T))" | tee -a "$LOG"; "$PY" -u "$@" >> "$LOG" 2>&
 # fetched; lower it if a step still stops on download failures.
 W=${FLEXFLAG_WORKERS:-6}
 
-# Caches that depend on the labels and must be recomputed.
+# Caches derived from the datasets. They must go, because the datasets are rebuilt from
+# live databases: the PDB grows, so the protein list moves between runs and a cached
+# clustering or feature table can be stale without being wrong-looking.
 rm -f results/external/pocket.csv results/robustness/per_protein.csv results/robustness/pockets.json
+rm -f results/clusters.csv results/features.csv
+rm -f results/external/clusters.csv results/external/features.csv
 
 run scripts/01_build_dataset.py --workers "$W"
 run scripts/02_train_eval.py

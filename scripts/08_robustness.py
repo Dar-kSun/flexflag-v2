@@ -20,7 +20,7 @@ from sklearn.metrics import roc_auc_score
 from flexflag.config import LARGE_CHANGE_A
 from flexflag.data import alphafold
 from flexflag.data.apoholo import structure_path
-from flexflag.evaluate import RESULTS, SEED
+from flexflag.evaluate import RESULTS, SEED, clusters_table
 from flexflag.labels import (
     align_indices,
     find_ligand,
@@ -30,7 +30,6 @@ from flexflag.labels import (
     site_residues,
     site_rmsd,
 )
-from flexflag.splits import cluster
 
 OUT = RESULTS / "robustness"
 CUTOFFS = (4.0, 6.0, 8.0)
@@ -170,10 +169,10 @@ def main() -> None:
     )
     for name, (ds_path, cl_path) in sets.items():
         ds = pd.read_csv(ds_path)
-        if not cl_path.exists():  # external clusters (30%, external set alone)
-            c = cluster(list(ds.uniprot), list(ds.sequence))
-            c.rename("cluster").rename_axis("uniprot").to_frame().to_csv(cl_path)
-        clusters = pd.read_csv(cl_path, index_col="uniprot").cluster
+        # Re-clusters when the cache does not cover the dataset, not merely when it is
+        # absent: the live PDB grows, so a rebuilt set can contain proteins the cached
+        # clustering never saw, and `.loc` on those used to end the run in a KeyError.
+        clusters = clusters_table(ds, cl_path)
         d = pp[pp.dataset == name].dropna(subset=["pocket_plddt_5A"]).copy()
         groups = clusters.loc[d.uniprot].to_numpy()
         y = (d.site_rmsd.to_numpy() > LARGE_CHANGE_A).astype(int)

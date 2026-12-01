@@ -306,7 +306,7 @@ structure.
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"   # Windows: .venv\Scripts\
-pytest                                   # 78 tests, offline, a few seconds
+pytest                                   # 94 tests, offline, a few seconds
 bash scripts/rebuild_all.sh              # every dataset and result, ~1 h with a warm cache
 ```
 
@@ -329,8 +329,30 @@ Individual steps, in order:
 
 `data/apobind_pairs.csv` (the APObind pair list) is committed. Regenerating it from
 APObind's `apobind_all.csv` needs one manual browser download (see
-[data-choice](docs/data-choice.md)). Results are deterministic (seed 0), and the
-committed `results/` match the numbers above.
+[data-choice](docs/data-choice.md)). Results are deterministic given the dataset
+(seed 0), and the committed `results/` match the numbers above.
+
+**How closely a rebuild matches, and why not exactly.** Both datasets are assembled
+from live databases, so the protein list moves as the PDB grows and entries are
+remediated. A rebuild on 2026-12-01 found 907 discovery pairs against the committed 916
+and 842 external against 833, and refitted the rule to
+`sigmoid(6.807 − 0.0954 · pocket pLDDT)` against the published
+`sigmoid(6.821 − 0.0957 · pocket pLDDT)` — the same rule to three decimal places, on a
+set that is 1% different. Expect that, not a bit-identical result. `flexflag/rule.json`
+and `results/` stay as published, and `tests/test_rule_frozen.py` fails if anything
+moves them, so a rebuild cannot quietly reissue the numbers the README quotes.
+
+Two things that made rebuilds untrustworthy, both now fixed and tested:
+
+- A **rate-limited run used to look successful.** Failed downloads were recorded in
+  `dropped.csv` beside the scientific exclusions, so a run at the old `--workers 24`
+  silently kept 563 of 916 pairs and refitted the rule to
+  `sigmoid(4.341 − 0.0698 · pocket pLDDT)` without raising. Both builds now refuse to
+  write a dataset that lost proteins to the network; `--allow-network-drops` overrides
+  it deliberately. Download concurrency defaults to 6 (`FLEXFLAG_WORKERS`).
+- **Caches derived from the dataset went stale.** The cached clustering was reused if
+  it merely existed, so a grown external set ended the run in a `KeyError` an hour in.
+  Coverage now decides, and `rebuild_all.sh` clears those caches first.
 
 **Tools on Windows.** MMseqs2: unzip the `mmseqs-win64` release to a path without
 spaces (default looked up: `%LOCALAPPDATA%\flexflag\mmseqs`), then run

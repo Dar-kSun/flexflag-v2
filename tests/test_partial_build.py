@@ -63,3 +63,65 @@ def test_a_reason_that_merely_mentions_an_error_is_still_a_filter():
 
 def test_rows_without_a_reason_do_not_crash_the_guard():
     refuse_on_network_drops([{"uniprot": "P1"}], "discovery")
+
+
+# ------------------------------------------------- caches derived from the dataset
+
+
+def dataset(accessions):
+    import pandas as pd
+
+    return pd.DataFrame({"uniprot": list(accessions), "sequence": ["ACDEFGHIKL"] * len(accessions)})
+
+
+def test_a_cached_clustering_that_covers_the_dataset_is_reused(tmp_path, monkeypatch):
+    import flexflag.evaluate as ev
+
+    path = tmp_path / "clusters.csv"
+    path.write_text("uniprot,cluster\nP1,c1\nP2,c2\nP3,c3\n", encoding="utf-8")
+    monkeypatch.setattr(ev, "cluster", lambda *a: pytest.fail("should not have re-clustered"))
+    got = ev.clusters_table(dataset(["P1", "P2"]), path)
+    assert got.to_dict() == {"P1": "c1", "P2": "c2"}
+
+
+def test_a_cached_clustering_that_misses_a_protein_is_rebuilt(tmp_path, monkeypatch):
+    """The rebuild bug, pinned.
+
+    Both datasets are built from live databases, so the protein list moves between
+    runs: one rebuild grew the external set from 833 to 842. The cached clustering
+    still covered only the old 833, and reading it with `.loc` on the new list ended
+    `08_robustness.py` in a KeyError after an hour of work. Coverage, not mere
+    existence, has to decide whether the cache can be used.
+    """
+    import pandas as pd
+
+    import flexflag.evaluate as ev
+
+    path = tmp_path / "clusters.csv"
+    path.write_text("uniprot,cluster\nP1,c1\nP2,c2\n", encoding="utf-8")
+    calls = []
+
+    def fake_cluster(accessions, sequences):
+        calls.append(list(accessions))
+        return pd.Series(
+            {a: f"new{i}" for i, a in enumerate(accessions)}, name="cluster"
+        ).rename_axis("uniprot")
+
+    monkeypatch.setattr(ev, "cluster", fake_cluster)
+    got = ev.clusters_table(dataset(["P1", "P2", "P3"]), path)  # P3 is new
+    assert calls == [["P1", "P2", "P3"]]  # re-clustered over the whole dataset
+    assert set(got.index) == {"P1", "P2", "P3"}
+    # ... and the refreshed clustering is written back, covering the new protein.
+    assert "P3" in path.read_text(encoding="utf-8")
+
+
+def test_the_same_coverage_rule_guards_the_feature_cache(tmp_path, monkeypatch):
+    import flexflag.evaluate as ev
+
+    path = tmp_path / "features.csv"
+    path.write_text("uniprot,a\nP1,1\nP2,2\n", encoding="utf-8")
+    monkeypatch.setattr(ev, "compute_features", lambda u: {"a": 9})
+    reused = ev.features_table(dataset(["P1"]), path)
+    assert reused.a.tolist() == [1]
+    rebuilt = ev.features_table(dataset(["P1", "P3"]), path)
+    assert rebuilt.a.tolist() == [9, 9]
